@@ -562,8 +562,8 @@ function pickVoice(){
   var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
   function L(v){return String(v.lang||"").toLowerCase().replace("_","-")}
   voice=null;
-  ["ur-pk","ur-in"].forEach(function(p){if(!voice)voice=vs.filter(function(v){return L(v)===p})[0]||null});
-  if(!voice)voice=vs.filter(function(v){return L(v).indexOf("ur")===0})[0]||null;
+  ["ur-pk","ur-in","urd-pak","urd-ind"].forEach(function(p){if(!voice)voice=vs.filter(function(v){return L(v)===p})[0]||null});
+  if(!voice)voice=vs.filter(function(v){var l=L(v);return l.indexOf("ur")===0||l.indexOf("urd")===0||/urdu/i.test(v.name||"")})[0]||null;
   return {voice:voice, total:vs.length};
 }
 if(canSpeak){pickVoice();if(synth.addEventListener)synth.addEventListener("voiceschanged",pickVoice);else synth.onvoiceschanged=pickVoice}
@@ -608,12 +608,7 @@ function readCurrent(fromUserClick){
     return;
   }
   if(v.closed)return;
-  var info=pickVoice();
-  if(info&&info.total>0&&!info.voice){
-    stopSpeech();
-    toast("فون میں اردو آواز انسٹال نہیں — Settings > Text-to-Speech میں Urdu ڈاؤن لوڈ کریں");
-    return;
-  }
+  pickVoice(); /* if no explicit voice object is listed, Android Chrome still delegates u.lang="ur-PK" to Google TTS */
   var tok=++utok, parts=chunks(pageText(v)), i=0, silentSkips=0;
   function advance(){
     if(tok!==utok||!reading)return;
