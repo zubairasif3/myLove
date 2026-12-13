@@ -555,15 +555,16 @@ function replay(){
 }
 
 /* ---------- read aloud (Web Speech API): reads whatever text is on the current screen ---------- */
-var synth=window.speechSynthesis, canSpeak=!!(synth&&window.SpeechSynthesisUtterance), voice=null, speakBtn=$("speak");
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},3400)}
+var synth=window.speechSynthesis, canSpeak=!!(synth&&window.SpeechSynthesisUtterance), voice=null, speakBtn=$("speak"), activeUtter=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},4200)}
 function pickVoice(){
-  if(!canSpeak)return;
+  if(!canSpeak)return null;
   var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
   function L(v){return String(v.lang||"").toLowerCase().replace("_","-")}
   voice=null;
   ["ur-pk","ur-in"].forEach(function(p){if(!voice)voice=vs.filter(function(v){return L(v)===p})[0]||null});
   if(!voice)voice=vs.filter(function(v){return L(v).indexOf("ur")===0})[0]||null;
+  return {voice:voice, total:vs.length};
 }
 if(canSpeak){pickVoice();if(synth.addEventListener)synth.addEventListener("voiceschanged",pickVoice);else synth.onvoiceschanged=pickVoice}
 else speakBtn.style.display="none";
@@ -590,36 +591,70 @@ function chunks(t){
   });
   return res;
 }
-function haltUtter(){utok++;clearTimeout(readT);clearTimeout(startWd);if(canSpeak){try{synth.cancel()}catch(e){}}}
+function haltUtter(){utok++;activeUtter=null;clearTimeout(readT);clearTimeout(startWd);if(canSpeak){try{synth.cancel()}catch(e){}}}
 function setReading(on){reading=on;speakBtn.classList.toggle("speaking",on);speakBtn.setAttribute("aria-pressed",on?"true":"false")}
 function stopSpeech(){setReading(false);haltUtter()}
-function readSoon(){if(reading){clearTimeout(readT);readT=setTimeout(readCurrent,450)}}
-function readCurrent(){
+function readSoon(){if(reading){clearTimeout(readT);readT=setTimeout(function(){readCurrent(false)},350)}}
+function readCurrent(fromUserClick){
   if(!reading||!canSpeak)return;
   var v=views[index];
   if(!v)return;
-  if(v.closed==="start"){(function t(){if(!reading)return;if(busy){readT=setTimeout(t,250);return}go(1)})();return}
+  if(v.closed==="start"){
+    /* unlock Android Chrome audio synchronously inside the tap gesture before opening page 1 */
+    if(fromUserClick){
+      try{synth.cancel();var prime=new SpeechSynthesisUtterance(" ");prime.volume=0;prime.lang="ur-PK";activeUtter=prime;synth.speak(prime);synth.resume()}catch(e){}
+    }
+    (function t(){if(!reading)return;if(busy){readT=setTimeout(t,200);return}go(1)})();
+    return;
+  }
   if(v.closed)return;
-  var tok=++utok, parts=chunks(pageText(v)), i=0;
+  var info=pickVoice();
+  if(info&&info.total>0&&!info.voice){
+    stopSpeech();
+    toast("فون میں اردو آواز انسٹال نہیں — Settings > Text-to-Speech میں Urdu ڈاؤن لوڈ کریں");
+    return;
+  }
+  var tok=++utok, parts=chunks(pageText(v)), i=0, silentSkips=0;
   function advance(){
     if(tok!==utok||!reading)return;
     if(index>=views.length-2){stopSpeech();return} /* last screen finished */
-    (function t(){if(tok!==utok||!reading)return;if(busy){readT=setTimeout(t,250);return}go(index+1)})();
+    (function t(){if(tok!==utok||!reading)return;if(busy){readT=setTimeout(t,200);return}go(index+1)})();
   }
   function nextChunk(){
     if(tok!==utok||!reading)return;
-    if(i>=parts.length){readT=setTimeout(advance,parts.length?800:2200);return}
-    var u=new SpeechSynthesisUtterance(parts[i++]);
+    if(i>=parts.length){readT=setTimeout(advance,parts.length?700:2200);return}
+    var txt=parts[i++], startedAt=Date.now(), didStart=false;
+    var u=new SpeechSynthesisUtterance(txt);
+    activeUtter=u; /* keep strong ref so Chrome does not GC utterance mid-speech */
     u.lang=voice?voice.lang:"ur-PK";if(voice)u.voice=voice;
-    u.rate=.88;u.pitch=.95;
-    u.onstart=function(){clearTimeout(startWd)};
-    u.onend=function(){if(tok===utok)setTimeout(nextChunk,120)};
+    u.rate=.88;u.pitch=.95;u.volume=1;
+    u.onstart=function(){didStart=true;startedAt=Date.now();clearTimeout(startWd)};
+    u.onend=function(){
+      if(tok!==utok)return;
+      var elapsed=Date.now()-startedAt;
+      /* Android Chrome fires onend almost instantly without audio if no Urdu TTS engine is active */
+      if(txt.length>12&&(!didStart||elapsed<180)){
+        silentSkips++;
+        if(silentSkips>=2){
+          stopSpeech();
+          toast("اس فون پر اردو آواز چل نہیں سکی — Android Settings میں Google TTS اردو آواز آن کریں");
+          return;
+        }
+      } else {
+        silentSkips=0;
+      }
+      setTimeout(nextChunk,120);
+    };
     u.onerror=function(e){
       if(tok!==utok)return;
       if(e&&(e.error==="canceled"||e.error==="interrupted"))return;
       stopSpeech();toast("آواز چلانے میں مسئلہ پیش آیا");
     };
-    try{synth.speak(u)}catch(err){stopSpeech();toast("آواز چلانے میں مسئلہ پیش آیا")}
+    try{
+      if(fromUserClick&&i===1){synth.cancel()}
+      synth.speak(u);
+      try{synth.resume()}catch(e){}
+    }catch(err){stopSpeech();toast("آواز چلانے میں مسئلہ پیش آیا")}
   }
   if(parts.length){clearTimeout(startWd);startWd=setTimeout(function(){if(tok===utok&&reading){stopSpeech();toast("اس ڈیوائس پر اردو آواز دستیاب نہیں")}},7000)}
   nextChunk();
@@ -629,7 +664,9 @@ speakBtn.addEventListener("click",function(){
   if(reading){stopSpeech();return}
   var v=views[index];
   if(v.closed==="end"){toast("خط مکمل ہو چکا ہے، دوبارہ پڑھنے کے لیے نیچے بٹن دبائیں");return}
-  setReading(true);readCurrent();
+  pickVoice();
+  setReading(true);
+  readCurrent(true);
 });
 window.addEventListener("beforeunload",stopSpeech);
 window.addEventListener("pagehide",stopSpeech);
