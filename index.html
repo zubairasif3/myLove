@@ -134,12 +134,7 @@ button{font-family:inherit}
 #ctrl button:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
 #ctrl svg{width:22px;height:22px}
 #next svg{animation:bob 1.8s ease-in-out infinite}
-#prev svg{transform:rotate(180deg)}
-#speak .ic-pause{display:none}#speak.speaking .ic-play{display:none}#speak.speaking .ic-pause{display:block}
-#speak.speaking{background:rgba(120,40,60,.8);color:#fff1b8;animation:speakPulse 1.8s ease-in-out infinite}
-@keyframes speakPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,207,142,.55),0 0 10px rgba(232,207,142,.4)}50%{box-shadow:0 0 0 9px rgba(232,207,142,0),0 0 22px rgba(255,226,150,.85)}}
-#toast{position:fixed;left:50%;bottom:58px;transform:translate(-50%,10px);max-width:88vw;padding:.15rem 1.1rem;border:1px solid rgba(232,207,142,.55);border-radius:999px;background:rgba(42,13,22,.9);color:var(--gold-l);font-size:.85em;line-height:2.2;text-align:center;opacity:0;pointer-events:none;z-index:45;transition:opacity .4s,transform .4s}
-#toast.on{opacity:1;transform:translate(-50%,0)}
+#prev svg{transform:rotate(180deg)}50%{box-shadow:0 0 0 9px rgba(232,207,142,0),0 0 22px rgba(255,226,150,.85)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 
 #runhead{position:absolute;top:var(--ht,30px);height:var(--hh,50px);left:calc(clamp(22px,5vw,46px) + var(--lw,44px) + 6px);right:calc(clamp(22px,5vw,46px) + var(--lw,44px) + 6px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(.8rem,.72rem + .4vw,1.05rem);font-weight:700;line-height:2;color:#4e0f21;text-shadow:0 1px 0 rgba(255,246,214,.95),0 0 12px rgba(232,207,142,.7);text-wrap:balance;opacity:0;transform:translateY(-10px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
@@ -268,9 +263,7 @@ button{font-family:inherit}
   <button id="prev" type="button" aria-label="پچھلا" title="پچھلا"><svg aria-hidden="true"><use href="#chev"/></svg></button>
   <button id="next" type="button" aria-label="آگے" title="آگے"><svg aria-hidden="true"><use href="#chev"/></svg></button>
   <button id="reload" type="button" aria-label="یہ صفحہ دوبارہ دکھائیں" title="یہ صفحہ دوبارہ دکھائیں"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></svg></button>
-  <button id="speak" type="button" aria-label="سنیں / روکیں (Play / Pause)" aria-pressed="false" title="سنیں / روکیں"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg></button>
 </nav>
-<div id="toast" role="status" aria-live="polite"></div>
 <div id="bar" aria-hidden="true"></div>
 <div id="source">
 <section>
@@ -377,7 +370,7 @@ var stage=$("stage"),plate=$("plate"),view=$("view"),rtop=$("rtop"),rbot=$("rbot
     hint=$("hint"),label=$("label"),endEl=$("end"),bar=$("bar"),next=$("next");
 var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 var vw=0,vh=0,rh=30,topOpen=10,botOpen=500,p=0,views=[],index=0,busy=true,raf=0;
-var freeT=0,reading=false,readT=0,startWd=0,utok=0,lastCel=0,toastT=0;
+var freeT=0,lastCel=0;
 function clamp(x,a,b){return x<a?a:x>b?b:x}
 function lerp(a,b,t){return a+(b-a)*t}
 
@@ -527,23 +520,23 @@ function free(ms){clearTimeout(freeT);freeT=setTimeout(function(){busy=false},re
 function go(to){
   to=clamp(to,0,views.length-1);
   if(busy||to===index)return;
-  busy=true;haltUtter();
+  busy=true;
   var from=views[index], v=views[to], dir=to>index?1:-1;
   if(dir>0&&from.page){var am=from.page.inner.querySelector(".amen");if(am)celebrate(am)}
   index=to;
   var id=++turn;
   function enter(){
     if(id!==turn)return; /* the screen was rebuilt or replayed meanwhile */
-    if(v.closed){chrome();stopSpeech();roll(0,2300,function(){busy=false});return}
-    if(from.closed){chrome();roll(1,2600,function(){showPage(v,dir);free(900);readSoon()});return}
-    chrome();showPage(v,dir);free(1200);readSoon();
+    if(v.closed){chrome();roll(0,2300,function(){busy=false});return}
+    if(from.closed){chrome();roll(1,2600,function(){showPage(v,dir);free(900);});return}
+    chrome();showPage(v,dir);free(1200);
   }
   if(from.page)hidePage(from,dir,enter);else enter();
 }
 /* Replay: hard reset of every timer / animation / roller, then roll the scroll shut again.
    Works even while a transition is still running (the old code silently ignored the click while busy). */
 function replay(){
-  stopSpeech();
+  
   turn++;clearTimeout(settleTimer);clearTimeout(freeT);cancelAnimationFrame(raf);
   views.forEach(function(o){if(o.page){[].forEach.call(o.page.inner.children,stop);o.page.el.style.visibility="hidden"}});
   burst=[];shown="";used=false;lastStep=0;lastCel=0;
@@ -554,117 +547,7 @@ function replay(){
   roll(0,1600,function(){busy=false});
 }
 
-/* ---------- read aloud (Web Speech API): reads whatever text is on the current screen ---------- */
-var synth=window.speechSynthesis, canSpeak=!!(synth&&window.SpeechSynthesisUtterance), voice=null, speakBtn=$("speak"), activeUtter=null;
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},4200)}
-function pickVoice(){
-  if(!canSpeak)return null;
-  var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
-  function L(v){return String(v.lang||"").toLowerCase().replace("_","-")}
-  voice=null;
-  ["ur-pk","ur-in","urd-pak","urd-ind"].forEach(function(p){if(!voice)voice=vs.filter(function(v){return L(v)===p})[0]||null});
-  if(!voice)voice=vs.filter(function(v){var l=L(v);return l.indexOf("ur")===0||l.indexOf("urd")===0||/urdu/i.test(v.name||"")})[0]||null;
-  return {voice:voice, total:vs.length};
-}
-if(canSpeak){pickVoice();if(synth.addEventListener)synth.addEventListener("voiceschanged",pickVoice);else synth.onvoiceschanged=pickVoice}
-else speakBtn.style.display="none";
-function pageText(v){
-  var c=v.page.inner.cloneNode(true);
-  [].forEach.call(c.querySelectorAll("button,svg,.orn,.promise-icon,i,script,style"),function(n){if(n.parentNode)n.parentNode.removeChild(n)});
-  [].forEach.call(c.querySelectorAll("br"),function(n){n.parentNode.replaceChild(d.createTextNode("\n"),n)});
-  [].forEach.call(c.querySelectorAll("h1,h2,h3,p,.v,.promise,.couplet,.dream-line span,strong,small"),function(n){n.appendChild(d.createTextNode("\n"))});
-  return (c.textContent||"").replace(/[ \t]+/g," ").replace(/\n\s*/g,"\n").trim();
-}
-/* sentence-sized chunks keep Chrome from cutting long utterances off */
-function chunks(t){
-  var out=[],res=[];
-  t.split(/\n+/).forEach(function(line){
-    line=line.trim();if(!line)return;
-    var parts=line.match(/[^۔!؟?.]+[۔!؟?.]*/g)||[line],buf="";
-    parts.forEach(function(x){x=x.trim();if(!x)return;
-      if(buf&&(buf+" "+x).length>160){out.push(buf);buf=x}else buf=buf?buf+" "+x:x});
-    if(buf)out.push(buf);
-  });
-  out.forEach(function(x){
-    while(x.length>200){var k=x.lastIndexOf("،",200);if(k<60)k=x.lastIndexOf(" ",200);if(k<60)k=200;res.push(x.slice(0,k+1).trim());x=x.slice(k+1)}
-    if(x.trim())res.push(x.trim());
-  });
-  return res;
-}
-function haltUtter(){utok++;activeUtter=null;clearTimeout(readT);clearTimeout(startWd);if(canSpeak){try{synth.cancel()}catch(e){}}}
-function setReading(on){reading=on;speakBtn.classList.toggle("speaking",on);speakBtn.setAttribute("aria-pressed",on?"true":"false")}
-function stopSpeech(){setReading(false);haltUtter()}
-function readSoon(){if(reading){clearTimeout(readT);readT=setTimeout(function(){readCurrent(false)},350)}}
-function readCurrent(fromUserClick){
-  if(!reading||!canSpeak)return;
-  var v=views[index];
-  if(!v)return;
-  if(v.closed==="start"){
-    /* unlock Android Chrome audio synchronously inside the tap gesture before opening page 1 */
-    if(fromUserClick){
-      try{synth.cancel();var prime=new SpeechSynthesisUtterance(" ");prime.volume=0;prime.lang="ur-PK";activeUtter=prime;synth.speak(prime);synth.resume()}catch(e){}
-    }
-    (function t(){if(!reading)return;if(busy){readT=setTimeout(t,200);return}go(1)})();
-    return;
-  }
-  if(v.closed)return;
-  pickVoice(); /* if no explicit voice object is listed, Android Chrome still delegates u.lang="ur-PK" to Google TTS */
-  var tok=++utok, parts=chunks(pageText(v)), i=0, silentSkips=0;
-  function advance(){
-    if(tok!==utok||!reading)return;
-    if(index>=views.length-2){stopSpeech();return} /* last screen finished */
-    (function t(){if(tok!==utok||!reading)return;if(busy){readT=setTimeout(t,200);return}go(index+1)})();
-  }
-  function nextChunk(){
-    if(tok!==utok||!reading)return;
-    if(i>=parts.length){readT=setTimeout(advance,parts.length?700:2200);return}
-    var txt=parts[i++], startedAt=Date.now(), didStart=false;
-    var u=new SpeechSynthesisUtterance(txt);
-    activeUtter=u; /* keep strong ref so Chrome does not GC utterance mid-speech */
-    u.lang=voice?voice.lang:"ur-PK";if(voice)u.voice=voice;
-    u.rate=.88;u.pitch=.95;u.volume=1;
-    u.onstart=function(){didStart=true;startedAt=Date.now();clearTimeout(startWd)};
-    u.onend=function(){
-      if(tok!==utok)return;
-      var elapsed=Date.now()-startedAt;
-      /* Android Chrome fires onend almost instantly without audio if no Urdu TTS engine is active */
-      if(txt.length>12&&(!didStart||elapsed<180)){
-        silentSkips++;
-        if(silentSkips>=2){
-          stopSpeech();
-          toast("اس فون پر اردو آواز چل نہیں سکی — Android Settings میں Google TTS اردو آواز آن کریں");
-          return;
-        }
-      } else {
-        silentSkips=0;
-      }
-      setTimeout(nextChunk,120);
-    };
-    u.onerror=function(e){
-      if(tok!==utok)return;
-      if(e&&(e.error==="canceled"||e.error==="interrupted"))return;
-      stopSpeech();toast("آواز چلانے میں مسئلہ پیش آیا");
-    };
-    try{
-      if(fromUserClick&&i===1){synth.cancel()}
-      synth.speak(u);
-      try{synth.resume()}catch(e){}
-    }catch(err){stopSpeech();toast("آواز چلانے میں مسئلہ پیش آیا")}
-  }
-  if(parts.length){clearTimeout(startWd);startWd=setTimeout(function(){if(tok===utok&&reading){stopSpeech();toast("اس ڈیوائس پر اردو آواز دستیاب نہیں")}},7000)}
-  nextChunk();
-}
-speakBtn.addEventListener("click",function(){
-  if(!canSpeak){toast("اس براؤزر میں سننے کی سہولت موجود نہیں");return}
-  if(reading){stopSpeech();return}
-  var v=views[index];
-  if(v.closed==="end"){toast("خط مکمل ہو چکا ہے، دوبارہ پڑھنے کے لیے نیچے بٹن دبائیں");return}
-  pickVoice();
-  setReading(true);
-  readCurrent(true);
-});
-window.addEventListener("beforeunload",stopSpeech);
-window.addEventListener("pagehide",stopSpeech);
+
 
 /* ---------- input: one gesture = one step ---------- */
 var lastWheel=0,lastMag=0,used=false,lastStep=0;
