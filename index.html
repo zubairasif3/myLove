@@ -107,10 +107,17 @@ button{font-family:inherit}
 #bar{position:fixed;bottom:0;right:0;height:3px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(270deg,var(--gold-d),var(--gold-l));transition:transform .8s cubic-bezier(.22,1,.36,1);z-index:20}
 #next{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:20;width:44px;height:34px;border:0;background:none;color:var(--gold-l);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
 #next.on{opacity:.9;pointer-events:auto}
+#next{margin-left:-24px}
+#reload{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:calc(50% + 8px);z-index:20;width:46px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(232,207,142,.6);border-radius:999px;background:rgba(42,13,22,.55);color:var(--gold-l);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s,transform .2s;-webkit-tap-highlight-color:transparent}
+#reload.on{opacity:1;pointer-events:auto}
+#reload:active{transform:scale(.9)}
+#reload svg{width:22px;height:22px}
 #next svg{width:24px;height:24px;animation:bob 1.8s ease-in-out infinite}
 #source{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 
+#runhead{position:absolute;top:var(--ht,30px);height:var(--hh,50px);left:calc(clamp(22px,5vw,46px) + var(--lw,44px) + 6px);right:calc(clamp(22px,5vw,46px) + var(--lw,44px) + 6px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(.8rem,.72rem + .4vw,1.05rem);font-weight:700;line-height:2;color:var(--burgundy);text-wrap:balance;opacity:0;transform:translateY(-10px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+#runhead.on{opacity:.85;transform:none}
 #paperRain{position:absolute;inset:0;width:100%;height:100%;opacity:.36;pointer-events:none}
 .lan{position:absolute;top:var(--lt,20px);width:var(--lw,44px);height:calc(var(--lw,44px)*2.5);transform-origin:50% 0;animation:sway 4.2s ease-in-out infinite alternate;pointer-events:none;overflow:visible}
 .lan.l{left:clamp(22px,5vw,46px)}.lan.r{right:clamp(22px,5vw,46px);animation-delay:-2.3s;animation-duration:4.8s}
@@ -206,7 +213,7 @@ button{font-family:inherit}
 </svg>
 <main id="stage">
   <div id="scroll">
-    <div class="plate" id="plate" data-motifs="moon envelope rose envelope lamp quill rose moon rings lamp rose envelope"><canvas id="paperRain"></canvas><svg class="lan l"><use href="#lantern"/></svg><svg class="lan r"><use href="#lantern"/></svg><svg class="sprig l"><use href="#rose"/></svg><svg class="sprig r"><use href="#rose"/></svg><svg id="motif" viewBox="0 0 100 80"><use id="motifUse" href="#moon"/></svg></div>
+    <div class="plate" id="plate" data-motifs="moon envelope rose envelope lamp quill rose moon rings lamp rose envelope"><canvas id="paperRain"></canvas><div id="runhead"></div><svg class="lan l"><use href="#lantern"/></svg><svg class="lan r"><use href="#lantern"/></svg><svg class="sprig l"><use href="#rose"/></svg><svg class="sprig r"><use href="#rose"/></svg><svg id="motif" viewBox="0 0 100 80"><use id="motifUse" href="#moon"/></svg></div>
     <div class="roller" id="rtop"><i class="curl"></i><i class="ball l"></i><i class="bar"></i><i class="ball r"></i></div>
     <div class="roller" id="rbot"><i class="curl"></i><i class="ball l"></i><i class="bar"></i><i class="ball r"></i></div>
   </div>
@@ -231,6 +238,7 @@ button{font-family:inherit}
   <div class="outer" id="end">دو ماہِ محبت مبارک، میری لڈو رانی<br><button id="replay" type="button">دوبارہ پڑھیں</button></div>
 </main>
 <button id="next" type="button" aria-label="آگے"><svg aria-hidden="true"><use href="#chev"/></svg></button>
+<button id="reload" type="button" aria-label="یہ صفحہ دوبارہ دکھائیں" title="یہ صفحہ دوبارہ دکھائیں"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></svg></button>
 <div id="bar" aria-hidden="true"></div>
 <div id="source">
 <section>
@@ -388,11 +396,13 @@ function layout(){
   plate.style.setProperty("--lw",Math.round(clamp((bandT+rh*.6)/2.5,22,58))+"px");
   plate.style.setProperty("--mb",(vh-botOpen+Math.round(rh*.1)+8)+"px");
   plate.style.setProperty("--mh",Math.round(bandB*.85)+"px");
+  plate.style.setProperty("--hh",Math.round(bandT)+"px");
+  plate.style.setProperty("--ht",Math.round(topOpen+rh+2)+"px");
   view.style.top=vt+"px";view.style.height=vhgt+"px";
   view.textContent="";
   views=[{closed:"start"}];
   [].forEach.call(d.querySelectorAll("#source>section"),function(sec,ch){
-    var page=newPage(), count=0;
+    var page=newPage(), count=0, h2=sec.querySelector(".h2"), head="";
     [].forEach.call(sec.children,function(block){
       var copy=block.cloneNode(true);
       page.inner.appendChild(copy);
@@ -401,12 +411,13 @@ function layout(){
       if(count&&!onlyHeading&&(poetry||page.inner.offsetHeight>vhgt)){
         page.inner.removeChild(copy);
         if(copy.classList.contains("orn"))return;
-        views.push({page:page,ch:ch});
+        views.push({page:page,ch:ch,head:head});
+        head=h2?h2.textContent.trim():""; /* following screens carry the heading */
         page=newPage();page.inner.appendChild(copy);count=0;
       }
       count++;
     });
-    views.push({page:page,ch:ch});
+    views.push({page:page,ch:ch,head:head});
   });
   views.push({closed:"end"});
   views.forEach(function(v){
@@ -426,25 +437,46 @@ function setMotif(ch){
   $("motifUse").setAttribute("href","#"+m);
   el.classList.remove("pop");el.getBoundingClientRect();el.classList.add("pop");
 }
+var settleTimer=0,turn=0;
+/* safety net: once the animation should be over, force the page to be fully visible and redrawn */
+function settle(v){
+  if(views[index]!==v||!v.page)return;
+  views.forEach(function(o){if(o.page&&o!==v)o.page.el.style.visibility="hidden"});
+  [].forEach.call(v.page.inner.children,stop);
+  var el=v.page.el;el.style.visibility="visible";
+  el.style.display="none";el.offsetHeight;el.style.display="";
+}
 function showPage(v,dir){
   setMotif(v.ch);
   var el=v.page.el;el.style.visibility="visible";
+  var last=0;
   [].forEach.call(v.page.inner.children,function(c,i){
     stop(c);
     if(reduce)return;
-    var delay=i*240, y=dir>0?36:-36;
-    var ink=c.matches(".h2,.title,.big,.bism,.couplet,.sig");
-    anim(c,[
-      {opacity:0,transform:"translateY("+y+"px) scale(.97)",filter:"blur(8px)",clipPath:ink?"inset(-30% 0 -30% 100%)":"inset(-30% 0 -30% 0)"},
-      {opacity:1,transform:"none",filter:"blur(0px)",clipPath:"inset(-30% 0 -30% 0)"}
-    ],{duration:ink?1300:1050,delay:delay,easing:"cubic-bezier(.2,.75,.25,1)",fill:"backwards"});
+    var delay=i*220, ms=950;
+    last=delay+ms;
+    anim(c,[{opacity:0,transform:"translate3d(0,"+(dir>0?34:-34)+"px,0) scale(.97)"},{opacity:1,transform:"none"}],
+      {duration:ms,delay:delay,easing:"cubic-bezier(.2,.75,.25,1)",fill:"backwards"});
   });
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(function(){settle(v)},last+150);
+}
+/* eye button: build the current page afresh and play its animation again */
+function reloadPage(){
+  var v=views[index];
+  if(busy||!v||!v.page)return;
+  var fresh=v.page.inner.cloneNode(true);
+  [].forEach.call(fresh.children,stop);
+  v.page.el.replaceChild(fresh,v.page.inner);v.page.inner=fresh;
+  views.forEach(function(o){if(o.page&&o!==v)o.page.el.style.visibility="hidden"});
+  shown="";showPage(v,1);
 }
 function hidePage(v,dir,done){
+  clearTimeout(settleTimer);
   var el=v.page.el, kids=[].slice.call(v.page.inner.children);
   if(reduce||!el.animate){el.style.visibility="hidden";done();return}
   kids.forEach(function(c,i){
-    anim(c,[{opacity:1,transform:"none",filter:"blur(0px)"},{opacity:0,transform:"translateY("+(dir>0?-34:34)+"px)",filter:"blur(8px)"}],
+    anim(c,[{opacity:1,transform:"none"},{opacity:0,transform:"translate3d(0,"+(dir>0?-34:34)+"px,0)"}],
       {duration:420,delay:i*70,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"});
   });
   setTimeout(function(){el.style.visibility="hidden";kids.forEach(stop);done()},420+kids.length*70);
@@ -453,12 +485,14 @@ function hidePage(v,dir,done){
 /* ---------- steps ---------- */
 function chrome(){
   var v=views[index];
+  var rhd=$("runhead");if(v.head)rhd.textContent=v.head;rhd.classList.toggle("on",!!v.head);
   bar.style.transform="scaleX("+(index/(views.length-1))+")";
   label.classList.toggle("on",v.closed==="start");
   hint.classList.toggle("on",v.closed==="start");
   endEl.classList.toggle("on",v.closed==="end");
   seal.classList.toggle("gone",!v.closed);
   next.classList.toggle("on",!v.closed);
+  $("reload").classList.toggle("on",!v.closed);
 }
 function go(to){
   to=clamp(to,0,views.length-1);
@@ -466,8 +500,10 @@ function go(to){
   busy=true;
   var from=views[index], v=views[to], dir=to>index?1:-1;
   index=to;
+  var id=++turn;
   function free(ms){setTimeout(function(){busy=false},reduce?50:ms)}
   function enter(){
+    if(id!==turn)return; /* the screen was rebuilt meanwhile */
     if(v.closed){chrome();roll(0,1700,function(){busy=false});return}
     if(from.closed){chrome();roll(1,1900,function(){showPage(v,dir);free(500)});return}
     chrome();showPage(v,dir);free(550);
@@ -506,6 +542,7 @@ stage.addEventListener("click",function(e){
   if(views[index].closed!=="end")go(index+1);
 });
 next.addEventListener("click",function(){go(index+1)});
+$("reload").addEventListener("click",reloadPage);
 window.addEventListener("keydown",function(e){
   if(e.repeat)return;
   var onButton=e.target.closest&&e.target.closest("button");
@@ -516,7 +553,7 @@ window.addEventListener("keydown",function(e){
 var rt=0;
 function relayout(){
   var ch=views[index]&&views[index].ch;
-  cancelAnimationFrame(raf);
+  cancelAnimationFrame(raf);turn++;clearTimeout(settleTimer);
   layout();
   if(ch!==undefined){for(var i=0;i<views.length;i++)if(views[i].ch===ch){index=i;break}}
   else index=index?views.length-1:0;
