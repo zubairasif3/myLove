@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0612">
+<title>میری پیاری لڈو رانی ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --maroon:#5a1226; --gold:#e9c46a; --rose:#ff5e8a; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#14040e; }
+  body{
+    font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+    color:#fff3e0; touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    background:
+      radial-gradient(ellipse at 50% 40%, #5a1226 0%, #3a0b1c 35%, #1f0612 70%, #12030b 100%);
+  }
+  #bgGlow{ position:fixed; inset:-20%; pointer-events:none;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(255,94,138,.22), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(233,196,106,.16), transparent 42%),
+      radial-gradient(circle at 55% 85%, rgba(214,51,108,.18), transparent 45%);
+    animation: glowDrift 14s ease-in-out infinite alternate; filter:blur(8px);
+  }
+  @keyframes glowDrift{ from{ transform:translate(-2%,-1%) scale(1);} to{ transform:translate(2%,2%) scale(1.08);} }
+  canvas{ position:fixed; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+
+  #stage{ position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+  #heartWrap{ position:relative; width:min(78vw, 52vh, 460px); aspect-ratio:1/1; margin-top:-8vh; }
+  #heartSvg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  #glowHeart{ filter:url(#softGlow); opacity:0; transition:opacity 1.2s ease; }
+  #glowHeart.on{ opacity:.85; }
+  #heartBody{ transform-origin:100px 110px; }
+  #heartBody.beat{ animation: heartbeat 1.15s ease-in-out infinite; }
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    12%{ transform:scale(1.07); }
+    24%{ transform:scale(1.0); }
+    36%{ transform:scale(1.05); }
+    50%{ transform:scale(1); }
+  }
+  #outline{ fill:none; stroke:url(#strokeGrad); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(255,120,160,.9)) drop-shadow(0 0 14px rgba(233,196,106,.55)); }
+  #fillPath{ fill:url(#fillGrad); opacity:0; transition:opacity 1.4s ease; }
+  #fillPath.on{ opacity:1; }
+  #shine{ fill:#fff; opacity:0; transition:opacity 1.6s ease; }
+  #shine.on{ opacity:.28; }
+
+  /* two small hearts merging */
+  .smallHeart{ position:absolute; top:42%; width:16%; height:16%; opacity:0; will-change:transform,opacity; }
+  .smallHeart svg{ width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 8px rgba(255,94,138,.9)); }
+  #leftHeart{ left:0%; }
+  #rightHeart{ right:0%; }
+  #leftHeart.go{ animation: mergeL 1.9s cubic-bezier(.45,.05,.3,1) forwards; }
+  #rightHeart.go{ animation: mergeR 1.9s cubic-bezier(.45,.05,.3,1) forwards; }
+  @keyframes mergeL{
+    0%{ opacity:0; transform:translate(-60%,0) scale(.6); }
+    20%{ opacity:1; transform:translate(-20%,-10%) scale(1); }
+    75%{ opacity:1; transform:translate(210%,0) scale(1); }
+    100%{ opacity:0; transform:translate(215%,0) scale(1.6); }
+  }
+  @keyframes mergeR{
+    0%{ opacity:0; transform:translate(60%,0) scale(.6); }
+    20%{ opacity:1; transform:translate(20%,-10%) scale(1); }
+    75%{ opacity:1; transform:translate(-210%,0) scale(1); }
+    100%{ opacity:0; transform:translate(-215%,0) scale(1.6); }
+  }
+  #flash{ position:absolute; left:50%; top:47%; width:30%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) scale(0);
+    background:radial-gradient(circle, rgba(255,230,190,.95), rgba(255,120,160,.5) 40%, transparent 70%); opacity:0; }
+  #flash.go{ animation: flash .9s ease-out forwards; }
+  @keyframes flash{ 0%{opacity:0; transform:translate(-50%,-50%) scale(.1);} 30%{opacity:1;} 100%{opacity:0; transform:translate(-50%,-50%) scale(3.2);} }
+
+  #text{ width:92%; max-width:760px; text-align:center; direction:rtl; margin-top:1vh; min-height:30vh; }
+  #line1{ margin:0; font-size:clamp(26px, 6.2vw, 52px); font-weight:600; line-height:2.1; color:#ffe6b0;
+    text-shadow:0 0 12px rgba(233,196,106,.7), 0 0 28px rgba(255,94,138,.5), 0 2px 4px rgba(0,0,0,.5);
+    opacity:0; transition:opacity .6s ease; min-height:2.1em; }
+  #line1.show{ opacity:1; }
+  #line1 .caret{ display:inline-block; width:.06em; height:1em; vertical-align:-.15em; margin:0 .1em; background:#ffd98a;
+    box-shadow:0 0 8px #ffd98a; animation: blink .8s steps(1) infinite; }
+  #line1.done .caret{ opacity:0; transition:opacity 1s ease 1.2s; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  #line2{ margin:.2em 0 0; font-size:clamp(16px, 3.9vw, 30px); font-weight:500; line-height:2.3; color:#ffd3df;
+    text-shadow:0 0 10px rgba(255,94,138,.55), 0 2px 4px rgba(0,0,0,.5);
+    opacity:0; transform:translateY(14px); transition:opacity 1.6s ease, transform 1.6s ease; }
+  #line2.show{ opacity:1; transform:translateY(0); }
+  #line3{ margin:.1em 0 0; font-size:clamp(14px, 3.2vw, 22px); line-height:2.2; color:rgba(233,196,106,.9);
+    opacity:0; transform:translateY(10px); transition:opacity 1.6s ease, transform 1.6s ease; }
+  #line3.show{ opacity:.95; transform:translateY(0); }
+  .heartEmoji{ display:inline-block; animation: emojiBeat 1.15s ease-in-out infinite; }
+  @keyframes emojiBeat{ 0%,100%{transform:scale(1);} 14%{transform:scale(1.25);} 28%{transform:scale(1);} 42%{transform:scale(1.15);} }
+
+  #hint{ position:fixed; left:0; right:0; bottom:calc(14px + env(safe-area-inset-bottom)); text-align:center; direction:rtl;
+    font-size:clamp(12px, 2.6vw, 16px); color:rgba(255,230,200,.7); opacity:0; transition:opacity 1.5s ease; pointer-events:none; }
+  #hint.show{ opacity:1; animation: hintPulse 2.6s ease-in-out infinite 1.5s; }
+  @keyframes hintPulse{ 0%,100%{ opacity:.45; } 50%{ opacity:.9; } }
+  #replay{ position:fixed; top:calc(12px + env(safe-area-inset-top)); left:12px; z-index:5;
+    font-family:inherit; font-size:14px; line-height:2; padding:2px 14px; border-radius:999px; cursor:pointer;
+    color:#ffe6b0; background:rgba(90,18,38,.55); border:1px solid rgba(233,196,106,.55); backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity 1s ease; }
+  #replay.show{ opacity:1; pointer-events:auto; }
+  @media (prefers-reduced-motion: reduce){ #heartBody.beat{ animation-duration:2s; } }
+</style>
+</head>
+<body>
+  <div id="bgGlow"></div>
+  <canvas id="fx"></canvas>
+
+  <div id="stage">
+    <div id="heartWrap">
+      <div class="smallHeart" id="leftHeart"><svg viewBox="0 0 32 29"><path d="M16 28 C16 28 2 19 2 10 C2 5 6 2 10 2 C13 2 15 4 16 6 C17 4 19 2 22 2 C26 2 30 5 30 10 C30 19 16 28 16 28Z" fill="#ff6f9c"/></svg></div>
+      <div class="smallHeart" id="rightHeart"><svg viewBox="0 0 32 29"><path d="M16 28 C16 28 2 19 2 10 C2 5 6 2 10 2 C13 2 15 4 16 6 C17 4 19 2 22 2 C26 2 30 5 30 10 C30 19 16 28 16 28Z" fill="#ffb3c9"/></svg></div>
+      <div id="flash"></div>
+      <svg id="heartSvg" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe6a8"/><stop offset=".5" stop-color="#ff7aa2"/><stop offset="1" stop-color="#ffd27a"/>
+          </linearGradient>
+          <radialGradient id="fillGrad" cx="50%" cy="40%" r="65%">
+            <stop offset="0" stop-color="#ff8fb1"/><stop offset=".45" stop-color="#e0346a"/><stop offset="1" stop-color="#8e1438"/>
+          </radialGradient>
+          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <path id="heartPath" d="M100 172 C 88 160, 28 124, 28 78 C 28 48, 50 32, 70 32 C 84 32, 95 41, 100 52 C 105 41, 116 32, 130 32 C 150 32, 172 48, 172 78 C 172 124, 112 160, 100 172 Z"/>
+        </defs>
+        <g id="heartBody">
+          <use href="#heartPath" id="glowHeart" fill="#ff3b73"/>
+          <use href="#heartPath" id="fillPath"/>
+          <use href="#heartPath" id="outline" pathLength="1"/>
+          <ellipse id="shine" cx="62" cy="62" rx="14" ry="8" transform="rotate(-35 62 62)"/>
+        </g>
+      </svg>
+    </div>
+    <div id="text">
+      <p id="line1"><span id="typed"></span><span class="caret"></span></p>
+      <p id="line2">دو مہینے گزر گئے،<br>مگر تمہاری محبت ہر دن اور گہری ہوتی جا رہی ہے</p>
+      <p id="line3">تم میرے دل کی دھڑکن ہو ✨</p>
+    </div>
+  </div>
+
+  <div id="hint">اسکرین پر کہیں بھی چھوئیں ❤️</div>
+  <button id="replay" type="button">دوبارہ ↻</button>
+
+<script>
+(function(){
+  'use strict';
+  var canvas = document.getElementById('fx');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var isMobile = Math.min(window.innerWidth, window.innerHeight) < 700;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    isMobile = Math.min(W, H) < 700;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var CAP = function(){ return isMobile ? 140 : 320; };
+  var COLORS = ['#ff5e8a','#ff7aa2','#ffb3c9','#e0346a','#ffd27a','#ff8fb1','#ffffff'];
+
+  // pre-rendered heart sprite for cheap, smooth drawing
+  function heartSprite(color, glow){
+    var s = 64, c = document.createElement('canvas'); c.width = s; c.height = s;
+    var g = c.getContext('2d');
+    g.translate(s/2, s/2 + 2); g.scale(1.6, 1.6);
+    g.shadowColor = glow || color; g.shadowBlur = 10;
+    g.fillStyle = color; g.beginPath();
+    g.moveTo(0, 9); g.bezierCurveTo(-2, 6, -12, 0, -12, -5.5); g.bezierCurveTo(-12, -10, -8, -12, -5, -12);
+    g.bezierCurveTo(-2.5, -12, -0.8, -10.5, 0, -9); g.bezierCurveTo(0.8, -10.5, 2.5, -12, 5, -12);
+    g.bezierCurveTo(8, -12, 12, -10, 12, -5.5); g.bezierCurveTo(12, 0, 2, 6, 0, 9); g.closePath(); g.fill();
+    return c;
+  }
+  var sprites = COLORS.map(function(c){ return heartSprite(c); });
+
+  var rising = [], bursts = [], formers = [], twinkles = [], ripples = [];
+  var formed = false; // heart-shape particles active
+  var beatBoost = 0;
+
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+
+  function spawnRising(){
+    var max = isMobile ? 22 : 42;
+    if (rising.length >= max) return;
+    rising.push({ x: rnd(0, W), y: H + 30, size: rnd(isMobile?10:12, isMobile?22:30), vy: rnd(22, 55),
+      sway: rnd(8, 28), freq: rnd(.6, 1.4), ph: rnd(0, 6.28), rot: rnd(-.4,.4), vr: rnd(-.5,.5),
+      a: rnd(.35,.8), s: sprites[(Math.random()*sprites.length)|0], t: 0 });
+  }
+
+  function heartCurve(t){ // parametric heart, returns x,y in [-17,17] roughly, y up positive
+    var s = Math.sin(t);
+    return { x: 16*s*s*s, y: 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t) };
+  }
+  var heartRect = null;
+  function layoutFormers(){
+    var wrap = document.getElementById('heartWrap').getBoundingClientRect();
+    var cx = wrap.left + wrap.width/2, cy = wrap.top + wrap.height*0.5;
+    var scale = wrap.width/200 * 5.6; // heart outline ring around the big heart
+    var n = isMobile ? 46 : 84;
+    formers = [];
+    for (var i=0;i<n;i++){
+      var p = heartCurve(i/n*Math.PI*2);
+      var tx = cx + p.x*scale, ty = cy - p.y*scale + wrap.height*0.02;
+      var edge = (Math.random()*4)|0, sx, sy;
+      if (edge===0){ sx = rnd(0,W); sy = -20; } else if (edge===1){ sx = W+20; sy = rnd(0,H); }
+      else if (edge===2){ sx = rnd(0,W); sy = H+20; } else { sx = -20; sy = rnd(0,H); }
+      formers.push({ x:sx, y:sy, tx:tx, ty:ty, delay: i/n*1.2 + rnd(0,.3),
+        size: rnd(isMobile?5:6, isMobile?9:12), ph: rnd(0,6.28), col: Math.random()<.25 ? '#ffe6a8' : '#ffd9e6',
+        spark: Math.random()<.5 });
+    }
+    heartRect = wrap;
+  }
+
+  function burst(x, y, count){
+    count = count || (isMobile ? 16 : 26);
+    var room = CAP() - (bursts.length + rising.length + twinkles.length);
+    count = Math.max(0, Math.min(count, room));
+    for (var i=0;i<count;i++){
+      var ang = rnd(-Math.PI, Math.PI), sp = rnd(80, isMobile?300:420);
+      bursts.push({ x:x, y:y, vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp - rnd(40,140),
+        size: rnd(10, isMobile?26:34), rot: rnd(0,6.28), vr: rnd(-4,4), life: 0, max: rnd(1.2, 2.1),
+        s: sprites[(Math.random()*sprites.length)|0] });
+    }
+    ripples.push({ x:x, y:y, r: 4, life: 0 });
+    // sparkles
+    var sn = Math.min(isMobile?8:14, Math.max(0, CAP() - bursts.length));
+    for (var j=0;j<sn;j++){
+      var a2 = rnd(-Math.PI, Math.PI), sp2 = rnd(60, 260);
+      twinkles.push({ x:x, y:y, vx: Math.cos(a2)*sp2, vy: Math.sin(a2)*sp2 - 60, life:0, max: rnd(.6,1.1), size: rnd(1.5,3.5) });
+    }
+  }
+
+  function drawSparkle(x, y, size, alpha, rot){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#fff3c4'; ctx.shadowColor = '#ffd27a'; ctx.shadowBlur = 8;
+    ctx.beginPath();
+    for (var k=0;k<8;k++){ var r = (k%2===0) ? size*2.2 : size*.55; var a = k*Math.PI/4;
+      var px = Math.cos(a)*r, py = Math.sin(a)*r; if (k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  var last = performance.now(), riseTimer = 0, ambient = 0, time = 0;
+  function frame(now){
+    var dt = Math.min((now - last)/1000, 0.05); last = now; time += dt;
+    ctx.clearRect(0, 0, W, H);
+
+    // ambient twinkles in the background
+    ambient -= dt;
+    if (ambient <= 0 && twinkles.length < (isMobile ? 10 : 22)) {
+      ambient = rnd(.15, .5);
+      twinkles.push({ x: rnd(0,W), y: rnd(0,H), vx: 0, vy: rnd(-6, 6), life: 0, max: rnd(1.5, 3), size: rnd(1, 2.6), still: true });
+    }
+
+    riseTimer -= dt;
+    if (riseTimer <= 0){ riseTimer = isMobile ? .28 : .18; spawnRising(); if (!isMobile && Math.random()<.5) spawnRising(); }
+
+    // rising hearts
+    for (var i=rising.length-1;i>=0;i--){
+      var r = rising[i]; r.t += dt; r.y -= r.vy*dt; r.rot += r.vr*dt;
+      if (r.y < -40){ rising.splice(i,1); continue; }
+      var x = r.x + Math.sin(r.t*r.freq + r.ph)*r.sway;
+      var fade = Math.min(1, (H - r.y + 30)/(H*.25), (r.y + 40)/(H*.2));
+      ctx.save(); ctx.translate(x, r.y); ctx.rotate(r.rot); ctx.globalAlpha = r.a*Math.max(0,fade);
+      ctx.drawImage(r.s, -r.size/2, -r.size/2, r.size, r.size); ctx.restore();
+    }
+
+    // heart-shaped particle ring
+    if (formed){
+      for (var f=0;f<formers.length;f++){
+        var p = formers[f];
+        p.delay -= dt;
+        if (p.delay < 0){ var k = Math.min(1, dt*2.2); p.x += (p.tx - p.x)*k; p.y += (p.ty - p.y)*k; }
+        var settled = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) < 6;
+        var pulse = settled ? 1 + 0.25*Math.sin(time*5.4 + p.ph) + beatBoost : 1;
+        var tw = .55 + .45*Math.sin(time*3 + p.ph);
+        var bob = settled ? Math.sin(time*1.3 + p.ph)*2 : 0;
+        if (p.spark) drawSparkle(p.x, p.y + bob, p.size*.55*pulse, .5 + .5*tw, time + p.ph);
+        else {
+          ctx.save(); ctx.globalAlpha = .55 + .45*tw; ctx.fillStyle = p.col; ctx.shadowColor = '#ff8fb1'; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(p.x, p.y + bob, p.size*.42*pulse, 0, 6.2832); ctx.fill(); ctx.restore();
+        }
+      }
+    }
+    beatBoost *= Math.pow(.05, dt);
+
+    // twinkles / sparkles
+    for (var t=twinkles.length-1;t>=0;t--){
+      var w = twinkles[t]; w.life += dt;
+      if (w.life > w.max){ twinkles.splice(t,1); continue; }
+      if (!w.still){ w.vy += 120*dt; w.vx *= Math.pow(.3, dt); }
+      w.x += w.vx*dt; w.y += w.vy*dt;
+      var al = Math.sin(Math.PI*w.life/w.max);
+      drawSparkle(w.x, w.y, w.size, al*(w.still?.7:1), time*1.5 + t);
+    }
+
+    // burst hearts
+    for (var b=bursts.length-1;b>=0;b--){
+      var q = bursts[b]; q.life += dt;
+      if (q.life > q.max){ bursts.splice(b,1); continue; }
+      q.vy += 260*dt; q.vx *= Math.pow(.25, dt); q.vy *= Math.pow(.6, dt);
+      q.x += q.vx*dt; q.y += q.vy*dt; q.rot += q.vr*dt;
+      var pr = q.life/q.max;
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.globalAlpha = 1 - pr*pr;
+      var sz = q.size*(1 - .3*pr); ctx.drawImage(q.s, -sz/2, -sz/2, sz, sz); ctx.restore();
+    }
+
+    // ripples
+    for (var rp=ripples.length-1;rp>=0;rp--){
+      var ri = ripples[rp]; ri.life += dt;
+      if (ri.life > .8){ ripples.splice(rp,1); continue; }
+      ri.r += 220*dt;
+      ctx.save(); ctx.globalAlpha = .6*(1 - ri.life/.8); ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 2;
+      ctx.shadowColor = '#ff7aa2'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(ri.x, ri.y, ri.r, 0, 6.2832); ctx.stroke(); ctx.restore();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- timeline ----------
+  var outline = document.getElementById('outline');
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, reduce ? ms*.5 : ms)); }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  var LINE1 = 'میری پیاری لڈو رانی ❤️';
+  function typeLine(done){
+    var el = document.getElementById('typed'), line = document.getElementById('line1');
+    // split into grapheme-ish clusters so emoji stays intact
+    var chars = Array.from(LINE1);
+    var idx = 0; el.textContent = ''; line.classList.add('show');
+    (function step(){
+      if (idx >= chars.length){ line.classList.add('done'); done && done(); return; }
+      // keep variation selector / ZWJ attached
+      var ch = chars[idx++];
+      while (idx < chars.length && /[\uFE0F\u200D]/.test(chars[idx])) ch += chars[idx++];
+      el.textContent += ch;
+      timers.push(setTimeout(step, reduce ? 40 : 140));
+    })();
+  }
+
+  function start(){
+    clearTimers();
+    ['leftHeart','rightHeart','flash'].forEach(function(id){ var e = document.getElementById(id); e.classList.remove('go'); void e.offsetWidth; });
+    ['fillPath','glowHeart','shine'].forEach(function(id){ document.getElementById(id).classList.remove('on'); });
+    document.getElementById('heartBody').classList.remove('beat');
+    document.getElementById('line1').classList.remove('show','done');
+    document.getElementById('line2').classList.remove('show');
+    document.getElementById('line3').classList.remove('show');
+    document.getElementById('hint').classList.remove('show');
+    document.getElementById('replay').classList.remove('show');
+    document.getElementById('typed').textContent = '';
+    formed = false; formers = [];
+    outline.style.transition = 'none'; outline.style.strokeDasharray = '1'; outline.style.strokeDashoffset = '1'; outline.style.opacity = '0';
+
+    // 1) two small hearts meet and merge
+    later(function(){ document.getElementById('leftHeart').classList.add('go'); document.getElementById('rightHeart').classList.add('go'); }, 400);
+    later(function(){
+      document.getElementById('flash').classList.add('go');
+      var wr = document.getElementById('heartWrap').getBoundingClientRect();
+      burst(wr.left + wr.width/2, wr.top + wr.height*.45, isMobile ? 14 : 22);
+    }, 1850);
+
+    // 2) big heart draws itself
+    later(function(){
+      outline.style.opacity = '1';
+      outline.style.transition = 'stroke-dashoffset ' + (reduce ? 1.5 : 3.2) + 's cubic-bezier(.4,0,.2,1)';
+      outline.style.strokeDashoffset = '0';
+    }, 2100);
+
+    // 3) fill + glow + heartbeat, sparkles form a heart around it
+    later(function(){
+      document.getElementById('fillPath').classList.add('on');
+      document.getElementById('glowHeart').classList.add('on');
+      document.getElementById('shine').classList.add('on');
+    }, 5200);
+    later(function(){
+      document.getElementById('heartBody').classList.add('beat');
+      layoutFormers(); formed = true;
+      var wr = document.getElementById('heartWrap').getBoundingClientRect();
+      burst(wr.left + wr.width/2, wr.top + wr.height*.5, isMobile ? 18 : 30);
+    }, 5900);
+
+    // 4) Urdu text
+    later(function(){ typeLine(function(){
+      later(function(){ document.getElementById('line2').classList.add('show'); }, 500);
+      later(function(){ document.getElementById('line3').classList.add('show'); }, 2200);
+      later(function(){ document.getElementById('hint').classList.add('show'); document.getElementById('replay').classList.add('show'); }, 3600);
+    }); }, 7000);
+  }
+
+  // heartbeat syncs the sparkle ring
+  setInterval(function(){ if (document.getElementById('heartBody').classList.contains('beat')) beatBoost = .35; }, 1150);
+
+  window.addEventListener('pointerdown', function(e){
+    if (e.target && e.target.id === 'replay') return;
+    burst(e.clientX, e.clientY);
+  }, { passive: true });
+  document.getElementById('replay').addEventListener('click', function(e){ e.stopPropagation(); start(); });
+
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(start); setTimeout(function(){ if(!timers.length) start(); }, 2500); }
+  else start();
+})();
+</script>
+</body>
+</html>
