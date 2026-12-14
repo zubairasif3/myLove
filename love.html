@@ -42,13 +42,18 @@
     36%{ transform:scale(1.05); }
     50%{ transform:scale(1); }
   }
-  #outline{ fill:none; stroke:url(#strokeGrad); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
-    filter:drop-shadow(0 0 6px rgba(255,120,160,.9)) drop-shadow(0 0 14px rgba(233,196,106,.55)); }
   #fillPath{ fill:url(#fillGrad); opacity:0; transition:opacity 1.4s ease; }
   #fillPath.on{ opacity:1; }
   #shine{ fill:#fff; opacity:0; transition:opacity 1.6s ease; }
   #shine.on{ opacity:.28; }
 
+  /* pen-drawn heart: two halves growing from the bottom tip */
+  .trail{ fill:none; stroke:#ff5e8a; stroke-width:11; stroke-linecap:round; stroke-linejoin:round; opacity:.55; filter:url(#trailGlow); }
+  .line{ fill:none; stroke:url(#strokeGrad); stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 4px rgba(255,150,180,.95)) drop-shadow(0 0 12px rgba(233,196,106,.6)); }
+  .pen circle{ transition:opacity .5s ease; }
+  #closeGlow{ opacity:0; transition:opacity .8s ease; }
+  #closeGlow.on{ opacity:1; }
   /* two small hearts merging */
   .smallHeart{ position:absolute; top:42%; width:16%; height:16%; opacity:0; will-change:transform,opacity; }
   .smallHeart svg{ width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 8px rgba(255,94,138,.9)); }
@@ -110,9 +115,9 @@
 
   <div id="stage">
     <div id="heartWrap">
-      <div class="smallHeart" id="leftHeart"><svg viewBox="0 0 32 29"><path d="M16 28 C16 28 2 19 2 10 C2 5 6 2 10 2 C13 2 15 4 16 6 C17 4 19 2 22 2 C26 2 30 5 30 10 C30 19 16 28 16 28Z" fill="#ff6f9c"/></svg></div>
-      <div class="smallHeart" id="rightHeart"><svg viewBox="0 0 32 29"><path d="M16 28 C16 28 2 19 2 10 C2 5 6 2 10 2 C13 2 15 4 16 6 C17 4 19 2 22 2 C26 2 30 5 30 10 C30 19 16 28 16 28Z" fill="#ffb3c9"/></svg></div>
-      <div id="flash"></div>
+      <div class="smallHeart" id="leftHeart" hidden><svg viewBox="0 0 32 29"><path d="M16 28 C16 28 2 19 2 10 C2 5 6 2 10 2 C13 2 15 4 16 6 C17 4 19 2 22 2 C26 2 30 5 30 10 C30 19 16 28 16 28Z" fill="#ff6f9c"/></svg></div>
+      <div class="smallHeart" id="rightHeart" hidden><svg viewBox="0 0 32 29"><path d="M16 28 C16 28 2 19 2 10 C2 5 6 2 10 2 C13 2 15 4 16 6 C17 4 19 2 22 2 C26 2 30 5 30 10 C30 19 16 28 16 28Z" fill="#ffb3c9"/></svg></div>
+      <div id="flash" hidden></div>
       <svg id="heartSvg" viewBox="0 0 200 200" aria-hidden="true">
         <defs>
           <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
@@ -121,6 +126,14 @@
           <radialGradient id="fillGrad" cx="50%" cy="40%" r="65%">
             <stop offset="0" stop-color="#ff8fb1"/><stop offset=".45" stop-color="#e0346a"/><stop offset="1" stop-color="#8e1438"/>
           </radialGradient>
+          <filter id="trailGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+          <radialGradient id="penGrad">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff1c2"/><stop offset=".7" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ff5e8a" stop-opacity="0"/>
+          </radialGradient>
+          <path id="halfL" d="M100 172 C 88 160, 28 124, 28 78 C 28 48, 50 32, 70 32 C 84 32, 95 41, 100 52"/>
+          <path id="halfR" d="M100 172 C 112 160, 172 124, 172 78 C 172 48, 150 32, 130 32 C 116 32, 105 41, 100 52"/>
           <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="7"/>
           </filter>
@@ -129,7 +142,14 @@
         <g id="heartBody">
           <use href="#heartPath" id="glowHeart" fill="#ff3b73"/>
           <use href="#heartPath" id="fillPath"/>
-          <use href="#heartPath" id="outline" pathLength="1"/>
+          <use href="#halfL" class="trail" id="trailL"/>
+          <use href="#halfR" class="trail" id="trailR"/>
+          <use href="#halfL" class="line" id="lineL"/>
+          <use href="#halfR" class="line" id="lineR"/>
+          <circle id="closeGlow" cx="100" cy="52" r="7" fill="url(#penGrad)"/>
+          <g class="pen" id="penStart"><circle cx="100" cy="172" r="9" fill="url(#penGrad)"/><circle cx="100" cy="172" r="2.4" fill="#fff"/></g>
+          <g class="pen" id="penL"><circle r="8" fill="url(#penGrad)"/><circle r="2.2" fill="#fff"/></g>
+          <g class="pen" id="penR"><circle r="8" fill="url(#penGrad)"/><circle r="2.2" fill="#fff"/></g>
           <ellipse id="shine" cx="62" cy="62" rx="14" ry="8" transform="rotate(-35 62 62)"/>
         </g>
       </svg>
@@ -326,7 +346,7 @@
   requestAnimationFrame(frame);
 
   // ---------- timeline ----------
-  var outline = document.getElementById('outline');
+
   var timers = [];
   function later(fn, ms){ timers.push(setTimeout(fn, reduce ? ms*.5 : ms)); }
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
@@ -347,9 +367,54 @@
     })();
   }
 
+  // ---------- pen drawing ----------
+  var halves = ['L','R'].map(function(k){
+    var path = document.getElementById('half' + k);
+    return { path: path, len: path.getTotalLength(),
+      line: document.getElementById('line' + k), trail: document.getElementById('trail' + k),
+      pen: document.getElementById('pen' + k) };
+  });
+  var penStart = document.getElementById('penStart');
+  var closeGlow = document.getElementById('closeGlow');
+  var drawRAF = 0, drawToken = 0;
+  function setHalf(h, f){
+    var dash = h.len + ' ' + (h.len + 2);
+    var off = String(h.len * (1 - f));
+    h.line.style.strokeDasharray = dash; h.line.style.strokeDashoffset = off;
+    h.trail.style.strokeDasharray = dash; h.trail.style.strokeDashoffset = off;
+    var pt = h.path.getPointAtLength(h.len * f);
+    h.pen.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
+  }
+  function penOpacity(v){
+    halves.forEach(function(h){ h.pen.style.opacity = v; });
+  }
+  function resetDraw(){
+    cancelAnimationFrame(drawRAF); drawToken++;
+    halves.forEach(function(h){ setHalf(h, 0); h.pen.style.opacity = '0'; });
+    penStart.style.opacity = '0';
+    closeGlow.classList.remove('on');
+  }
+  function easeInOut(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function drawHeart(duration, done){
+    var token = drawToken, t0 = null;
+    penStart.style.opacity = '0';
+    penOpacity('1');
+    function step(now){
+      if (token !== drawToken) return;
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / duration);
+      var f = easeInOut(t);
+      halves.forEach(function(h){ setHalf(h, f); });
+      if (t < 1) { drawRAF = requestAnimationFrame(step); return; }
+      halves.forEach(function(h){ setHalf(h, 1); });
+      done && done();
+    }
+    drawRAF = requestAnimationFrame(step);
+  }
+
   function start(){
     clearTimers();
-    ['leftHeart','rightHeart','flash'].forEach(function(id){ var e = document.getElementById(id); e.classList.remove('go'); void e.offsetWidth; });
+    resetDraw();
     ['fillPath','glowHeart','shine'].forEach(function(id){ document.getElementById(id).classList.remove('on'); });
     document.getElementById('heartBody').classList.remove('beat');
     document.getElementById('line1').classList.remove('show','done');
@@ -359,42 +424,41 @@
     document.getElementById('replay').classList.remove('show');
     document.getElementById('typed').textContent = '';
     formed = false; formers = [];
-    outline.style.transition = 'none'; outline.style.strokeDasharray = '1'; outline.style.strokeDashoffset = '1'; outline.style.opacity = '0';
 
-    // 1) two small hearts meet and merge
-    later(function(){ document.getElementById('leftHeart').classList.add('go'); document.getElementById('rightHeart').classList.add('go'); }, 400);
-    later(function(){
-      document.getElementById('flash').classList.add('go');
-      var wr = document.getElementById('heartWrap').getBoundingClientRect();
-      burst(wr.left + wr.width/2, wr.top + wr.height*.45, isMobile ? 14 : 22);
-    }, 1850);
+    var DRAW = reduce ? 1800 : 3600;
+    // 1) a single glowing point appears at the bottom tip
+    later(function(){ penStart.style.transition = 'opacity .5s ease'; penStart.style.opacity = '1'; }, 250);
 
-    // 2) big heart draws itself
-    later(function(){
-      outline.style.opacity = '1';
-      outline.style.transition = 'stroke-dashoffset ' + (reduce ? 1.5 : 3.2) + 's cubic-bezier(.4,0,.2,1)';
-      outline.style.strokeDashoffset = '0';
-    }, 2100);
+    // 2) the line grows from the bottom tip up both sides and meets at the top dip
+    later(function(){ drawHeart(DRAW, function(){
+      // outline closed: sparkle where the two ends meet
+      closeGlow.classList.add('on');
+      penOpacity('0');
+      var svg = document.getElementById('heartSvg'), wr = svg.getBoundingClientRect();
+      var k = wr.width / 200;
+      burst(wr.left + 100*k, wr.top + 52*k, isMobile ? 10 : 16);
+      later(function(){ closeGlow.classList.remove('on'); }, 1400);
 
-    // 3) fill + glow + heartbeat, sparkles form a heart around it
-    later(function(){
-      document.getElementById('fillPath').classList.add('on');
-      document.getElementById('glowHeart').classList.add('on');
-      document.getElementById('shine').classList.add('on');
-    }, 5200);
-    later(function(){
-      document.getElementById('heartBody').classList.add('beat');
-      layoutFormers(); formed = true;
-      var wr = document.getElementById('heartWrap').getBoundingClientRect();
-      burst(wr.left + wr.width/2, wr.top + wr.height*.5, isMobile ? 18 : 30);
-    }, 5900);
+      // 3) only now fill with colour, then start the heartbeat
+      later(function(){
+        document.getElementById('fillPath').classList.add('on');
+        document.getElementById('glowHeart').classList.add('on');
+        document.getElementById('shine').classList.add('on');
+      }, 250);
+      later(function(){
+        document.getElementById('heartBody').classList.add('beat');
+        layoutFormers(); formed = true;
+        var w2 = document.getElementById('heartWrap').getBoundingClientRect();
+        burst(w2.left + w2.width/2, w2.top + w2.height*.5, isMobile ? 18 : 30);
+      }, 1300);
 
-    // 4) Urdu text
-    later(function(){ typeLine(function(){
-      later(function(){ document.getElementById('line2').classList.add('show'); }, 500);
-      later(function(){ document.getElementById('line3').classList.add('show'); }, 2200);
-      later(function(){ document.getElementById('hint').classList.add('show'); document.getElementById('replay').classList.add('show'); }, 3600);
-    }); }, 7000);
+      // 4) Urdu text
+      later(function(){ typeLine(function(){
+        later(function(){ document.getElementById('line2').classList.add('show'); }, 500);
+        later(function(){ document.getElementById('line3').classList.add('show'); }, 2200);
+        later(function(){ document.getElementById('hint').classList.add('show'); document.getElementById('replay').classList.add('show'); }, 3600);
+      }); }, 2300);
+    }); }, 950);
   }
 
   // heartbeat syncs the sparkle ring
