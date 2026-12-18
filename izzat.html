@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عزت و وقار — سورۃ النساء ۴:۱۹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#1d0c25;
+    --plum-mid:#321640;
+    --alabaster:#f8f1e9;
+    --gold:#dbb065;
+    --gold-bright:#f6dca3;
+    --muted:#d3bfd9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;background:radial-gradient(circle at 50% 12%, #3d1c4e 0%, #200d29 52%, #120618 100%);color:var(--alabaster);font-family:'Noto Nastaliq Urdu',serif;min-height:100vh;}
+  canvas#archbg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:54px 20px 124px;}
+  .mihrab-shell{border:1.5px solid rgba(219,176,101,0.48);border-radius:260px 260px 28px 28px;padding:64px 30px 38px;background:linear-gradient(180deg, rgba(53,24,68,0.82), rgba(24,10,32,0.92));box-shadow:0 28px 65px rgba(0,0,0,0.5), inset 0 0 46px rgba(219,176,101,0.08);text-align:center;margin-bottom:36px;position:relative;}
+  .mihrab-shell::before{content:"";position:absolute;inset:12px;border:1px solid rgba(219,176,101,0.22);border-radius:248px 248px 20px 20px;pointer-events:none;}
+  .kicker{font-size:13px;color:var(--gold);line-height:2.1;margin-bottom:6px;}
+  .mihrab-shell h1{margin:0 0 12px;font-size:clamp(34px,6.5vw,54px);line-height:2.15;color:var(--gold-bright);}
+  .mihrab-shell .intro{max-width:600px;margin:0 auto 24px;font-size:clamp(15.5px,2.3vw,18.5px);line-height:2.35;color:var(--muted);}
+  .ayah-box{padding:22px 18px;border-top:1px solid rgba(219,176,101,0.3);border-bottom:1px solid rgba(219,176,101,0.3);margin:14px auto 0;max-width:680px;}
+  .ayah-ar{font-family:'Amiri',serif;font-size:clamp(28px,5.5vw,44px);line-height:2.05;color:#fff5de;margin:0 0 10px;}
+  .ayah-ur{font-size:clamp(16px,2.4vw,19px);line-height:2.35;color:var(--alabaster);margin:0 0 8px;}
+  .ayah-ref{font-size:13px;color:var(--gold);line-height:2;}
+  .medallions-head{text-align:center;font-size:clamp(20px,3.6vw,26px);color:var(--gold-bright);line-height:2.2;margin:0 0 18px;}
+  .medallions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+  .medal{aspect-ratio:1/1;max-height:130px;margin:0 auto;width:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(74,35,94,0.9), rgba(29,12,37,0.95));border:1.5px solid rgba(219,176,101,0.4);color:var(--gold-bright);font-family:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:transform .3s, box-shadow .3s, border-color .3s, background .3s;}
+  .medal:hover,.medal.active{transform:scale(1.06);border-color:var(--gold-bright);box-shadow:0 0 30px rgba(219,176,101,0.32);background:radial-gradient(circle at 35% 30%, #5c2b75, #2b1038);}
+  .medal-stage{background:rgba(36,15,47,0.84);border:1px solid rgba(219,176,101,0.34);border-radius:24px;padding:28px 26px;margin-bottom:32px;transition:opacity .28s ease;}
+  .medal-stage h3{margin:0 0 8px;font-size:21px;line-height:2.2;color:var(--gold-bright);}
+  .medal-stage p{margin:0;font-size:16px;line-height:2.4;color:var(--alabaster);}
+  .honor-letter{background:linear-gradient(155deg, #f9f2e9, #efe1cf);color:#2d1238;border-radius:26px;padding:32px 28px;box-shadow:0 22px 50px rgba(0,0,0,0.35);}
+  .honor-letter h2{margin:0 0 10px;font-size:clamp(22px,4vw,29px);line-height:2.2;color:#4a1b5c;}
+  .honor-letter p{margin:0 0 14px;font-size:clamp(15.5px,2.3vw,18px);line-height:2.4;color:#3d1f49;}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .85s ease, transform .85s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(max-width:680px){
+    .mihrab-shell{border-radius:160px 160px 24px 24px;padding:48px 18px 28px;}
+    .mihrab-shell::before{border-radius:148px 148px 18px 18px;}
+    .medallions{grid-template-columns:repeat(2,1fr);}
+    .medal{max-width:124px;height:124px;}
+    .honor-letter,.medal-stage{padding:22px 18px;}
+  }
+  
+    .islamic-nav-pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(33, 14, 42, 0.88);border:1px solid rgba(219, 176, 101, 0.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,0.32);font-family:'Noto Nastaliq Urdu',serif;color:#f8f1e9;max-width:calc(100vw - 24px);}
+    .islamic-nav-pill a,.islamic-nav-pill button{background:transparent;border:none;color:#f8f1e9;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;text-decoration:none;font-family:inherit;font-size:13px;line-height:1.9;transition:background .25s,color .25s;white-space:nowrap;}
+    .islamic-nav-pill a:hover,.islamic-nav-pill button:hover{background:rgba(255,255,255,0.1);color:#e8c47e;}
+    .islamic-nav-pill .nav-menu-btn{border:1px solid rgba(219, 176, 101, 0.42);padding:3px 13px;color:#e8c47e;font-weight:600;}
+    .islamic-nav-overlay{position:fixed;inset:0;z-index:950;background:rgba(20, 8, 26, 0.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+    .islamic-nav-overlay.open{opacity:1;pointer-events:auto;}
+    .islamic-nav-drawer{width:100%;max-width:680px;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg, #2d133a, #17081e);border:1px solid rgba(219, 176, 101, 0.42);border-radius:24px;padding:24px 20px;color:#f8f1e9;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+    .islamic-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(219, 176, 101, 0.42);}
+    .islamic-nav-head h3{margin:0;font-size:19px;line-height:2;color:#e8c47e;font-weight:600;}
+    .islamic-nav-close{background:transparent;border:1px solid rgba(219, 176, 101, 0.42);color:#f8f1e9;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+    .nav-grid-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;text-decoration:none;color:#f8f1e9;border:1px solid transparent;background:rgba(255,255,255,0.04);transition:transform .2s,border-color .2s,background .2s;}
+    .nav-grid-item:hover,.nav-grid-item.active{border-color:#e8c47e;background:rgba(255,255,255,0.09);transform:translateY(-2px);}
+    .nav-num{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(219, 176, 101, 0.42);color:#e8c47e;font-size:13px;}
+    .nav-meta{display:flex;flex-direction:column;min-width:0;}
+    .nav-meta strong{font-size:14px;line-height:2.1;font-weight:600;}
+    .nav-meta small{font-size:11px;opacity:.75;line-height:1.7;}
+    @media(max-width:480px){.islamic-nav-pill{padding:6px 9px;gap:4px;}.islamic-nav-pill a,.islamic-nav-pill button{font-size:12px;padding:3px 8px;}.nav-grid{grid-template-columns:1fr;}}
+    
+</style>
+</head>
+<body>
+<canvas id="archbg" aria-hidden="true"></canvas>
+<main>
+  <section class="mihrab-shell reveal">
+    <div class="kicker">✦ قرآن کا واضح حکم — حُسنِ معاشرت ✦</div>
+    <h1>عزت و وقار</h1>
+    <p class="intro">اسلام نے بیوی کے ساتھ اچھا سلوک کرنے کو محض ایک مشورہ نہیں، بلکہ اللہ کا صریح حکم قرار دیا ہے — جس کی بنیاد احترام، کرم اور وقار پر ہے۔</p>
+    <div class="ayah-box">
+      <p class="ayah-ar">وَعَاشِرُوهُنَّ بِٱلْمَعْرُوفِ</p>
+      <p class="ayah-ur">’’اور ان (اپنی بیویوں) کے ساتھ بھلائی اور اچھی طرح زندگی بسر کرو۔‘‘</p>
+      <div class="ayah-ref">سورۃ النساء — آیت ۱۹</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="medallions-head">بھلائی اور عزت کے چار تمغے — کسی ایک کو چھوئیں</h2>
+    <div class="medallions" role="tablist">
+      <button type="button" class="medal active" data-k="waqar">وقار</button>
+      <button type="button" class="medal" data-k="mohabbat">محبت</button>
+      <button type="button" class="medal" data-k="shafqat">شفقت</button>
+      <button type="button" class="medal" data-k="wafa">وفا</button>
+    </div>
+    <div class="medal-stage" id="medalStage">
+      <h3>وقار — تمہاری عزت میری عزت ہے</h3>
+      <p>’’بالمعروف‘‘ کا پہلا تقاضا یہ ہے کہ بیوی کو وہی عزت اور مرتبہ دیا جائے جس کی وہ حقدار ہے۔ تمہاری رائے، تمہاری پسند اور تمہاری عزتِ نفس میرے نزدیک ہمیشہ مقدم رہے گی۔</p>
+    </div>
+  </section>
+
+  <section class="honor-letter reveal">
+    <h2>تمہارے شایانِ شان احترام</h2>
+    <p>بیوی صرف گھر سنبھالنے والی نہیں، بلکہ گھر کی ملکہ اور دل کی شریک ہوتی ہے۔ اللہ نے جب ’’وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ‘‘ فرمایا تو اس میں ہر وہ نیکی، خوش اخلاقی اور محبت سمو دی جو ایک دل دوسرے دل کو دے سکتا ہے۔</p>
+    <p>تم میرے لیے ہمیشہ عزت، وقار اور محبت کی سب سے بلند مسند پر رہو گی — آج بھی اور ساری زندگی۔</p>
+  </section>
+</main>
+
+    <nav class="islamic-nav-pill" aria-label="صفحات کی رہنمائی">
+      <a href="qurratul-ain.html" title="قُرّۃُ العین">→ پچھلا</a>
+      <button type="button" class="nav-menu-btn" id="openNavMenu">۱۰ صفحات (۸/۱۰)</button>
+      <a href="jannat.html" title="جنت کا ساتھ">اگلا ←</a>
+    </nav>
+    <div class="islamic-nav-overlay" id="navOverlay" aria-hidden="true">
+      <div class="islamic-nav-drawer">
+        <div class="islamic-nav-head">
+          <h3>اسلام میں بیوی کا مقام — ۱۰ صفحات</h3>
+          <button type="button" class="islamic-nav-close" id="closeNavMenu" aria-label="بند کریں">✕</button>
+        </div>
+        <div class="nav-grid">
+    <a class="nav-grid-item" href="sakoon.html">
+      <span class="nav-num">۱</span>
+      <span class="nav-meta">
+        <strong>سکونِ قلب</strong>
+        <small>سورۃ الروم ۳۰:۲۱</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="libas.html">
+      <span class="nav-num">۲</span>
+      <span class="nav-meta">
+        <strong>ایک دوسرے کا لباس</strong>
+        <small>سورۃ البقرہ ۲:۱۸۷</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="khair.html">
+      <span class="nav-num">۳</span>
+      <span class="nav-meta">
+        <strong>بہترین مرد</strong>
+        <small>جامع الترمذی ۳۸۹۵</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qawareer.html">
+      <span class="nav-num">۴</span>
+      <span class="nav-meta">
+        <strong>رفقاً بالقواریر</strong>
+        <small>صحیح البخاری ۶۲۰۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="rahmat.html">
+      <span class="nav-num">۵</span>
+      <span class="nav-meta">
+        <strong>گھر کی رحمت و برکت</strong>
+        <small>صحیح مسلم</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="sunnat-e-mohabbat.html">
+      <span class="nav-num">۶</span>
+      <span class="nav-meta">
+        <strong>سنتِ محبت</strong>
+        <small>اسوۂ حسنہ ﷺ</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qurratul-ain.html">
+      <span class="nav-num">۷</span>
+      <span class="nav-meta">
+        <strong>قُرّۃُ العین</strong>
+        <small>سورۃ الفرقان ۲۵:۷۴</small>
+      </span>
+    </a>
+    <a class="nav-grid-item active" href="izzat.html">
+      <span class="nav-num">۸</span>
+      <span class="nav-meta">
+        <strong>عزت و وقار</strong>
+        <small>سورۃ النساء ۴:۱۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="jannat.html">
+      <span class="nav-num">۹</span>
+      <span class="nav-meta">
+        <strong>جنت کا ساتھ</strong>
+        <small>سورۃ الزخرف ۴۳:۷۰</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="dua-e-ishq.html">
+      <span class="nav-num">۱۰</span>
+      <span class="nav-meta">
+        <strong>تمہارے نام میری دعا</strong>
+        <small>دعائے محبت</small>
+      </span>
+    </a></div>
+      </div>
+    </div>
+<script>
+(function(){
+  const info={
+    waqar:{h:'وقار — تمہاری عزت میری عزت ہے',p:'’’بالمعروف‘‘ کا پہلا تقاضا یہ ہے کہ بیوی کو وہی عزت اور مرتبہ دیا جائے جس کی وہ حقدار ہے۔ تمہاری رائے، تمہاری پسند اور تمہاری عزتِ نفس میرے نزدیک ہمیشہ مقدم رہے گی۔'},
+    mohabbat:{h:'محبت — اظہار جو دل کو تازہ رکھے',p:'محبت کو دل میں چھپا کر رکھنا کافی نہیں؛ اسے نرم لہجے، تعریف اور قدردانی کے ذریعے ہر روز زندہ رکھنا ہی حُسنِ معاشرت ہے۔'},
+    shafqat:{h:'شفقت — مشکل گھڑی میں نرم سایہ',p:'جب کبھی تم تھک جاؤ یا خاموش ہو جاؤ، تو بنا کہے تمہارا حال سمجھ لینا اور تمہیں تسلی دینا میری سب سے پیاری ذمہ داری ہے۔'},
+    wafa:{h:'وفا — عمر بھر کا مضبوط عہد',p:'وقتی خوشیوں سے بڑھ کر، ہر آزمائش اور ہر موسم میں ایک دوسرے کا مان بنائے رکھنا ہی سچی اسلامی وفا ہے۔'}
+  };
+  const stage=document.getElementById('medalStage');
+  document.querySelectorAll('.medal').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.medal').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const d=info[btn.dataset.k];
+      stage.style.opacity='0';
+      setTimeout(()=>{stage.innerHTML='<h3>'+d.h+'</h3><p>'+d.p+'</p>';stage.style.opacity='1';},160);
+    });
+  });
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const c=document.getElementById('archbg'),ctx=c.getContext('2d');
+  let W=0,H=0,dpr=1;
+  const mobile=window.innerWidth<768;
+  const threads=Array.from({length:mobile?16:30},()=>({x:Math.random(),y:Math.random(),len:Math.random()*70+30,vy:-(Math.random()*0.0005+0.0002),a:Math.random()*0.25+0.08}));
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+  let t=0;
+  function frame(){
+    t+=0.005;
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2;
+    for(let i=1;i<=3;i++){
+      const r=Math.min(W*0.42,340)*(0.6+i*0.24)+Math.sin(t+i)*6;
+      ctx.beginPath();ctx.arc(cx,H*0.36,r,Math.PI,0);
+      ctx.strokeStyle='rgba(219,176,101,'+(0.09-i*0.02)+')';ctx.lineWidth=1.1;ctx.stroke();
+    }
+    for(const th of threads){
+      th.y+=th.vy;
+      if(th.y<-0.15){th.y=1.15;th.x=Math.random();}
+      const x=th.x*W,y=th.y*H;
+      const g=ctx.createLinearGradient(x,y,x,y+th.len);
+      g.addColorStop(0,'rgba(246,220,163,0)');
+      g.addColorStop(0.5,'rgba(246,220,163,'+th.a+')');
+      g.addColorStop(1,'rgba(246,220,163,0)');
+      ctx.strokeStyle=g;ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+th.len);ctx.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+    (function(){
+      const ov=document.getElementById('navOverlay'),op=document.getElementById('openNavMenu'),cl=document.getElementById('closeNavMenu');
+      if(!ov||!op||!cl)return;
+      const toggle=(s)=>{ov.classList.toggle('open',s);ov.setAttribute('aria-hidden',String(!s));};
+      op.addEventListener('click',()=>toggle(true));
+      cl.addEventListener('click',()=>toggle(false));
+      ov.addEventListener('click',(e)=>{if(e.target===ov)toggle(false);});
+      document.addEventListener('keydown',(e)=>{if(e.key==='Escape')toggle(false);});
+    })();
+</script>
+</body>
+</html>

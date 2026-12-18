@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بہترین مرد — جامع الترمذی ۳۸۹۵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#040a1a;
+    --sapphire:#0b1a3d;
+    --silver:#dce8ff;
+    --gold:#f3c969;
+    --muted:#9db1d8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%, #102554 0%, #061028 52%, #030712 100%);color:var(--silver);font-family:'Noto Nastaliq Urdu',serif;min-height:100vh;}
+  canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;}
+  main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:56px 20px 124px;pointer-events:none;}
+  main *{pointer-events:auto;}
+  .crescent-wrap{display:flex;justify-content:center;margin-bottom:10px;}
+  .crescent{width:76px;height:76px;filter:drop-shadow(0 0 22px rgba(243,201,105,0.55));animation:floatMoon 6s ease-in-out infinite;}
+  @keyframes floatMoon{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+  .hero{text-align:center;margin-bottom:32px;}
+  .hero h1{margin:6px 0 12px;font-size:clamp(34px,6.5vw,56px);line-height:2.15;color:#fff7e0;text-shadow:0 0 32px rgba(243,201,105,0.34);}
+  .hero p{font-size:clamp(16px,2.4vw,19.5px);line-height:2.35;color:var(--muted);max-width:650px;margin:0 auto;}
+  .hadith-card{background:linear-gradient(155deg, rgba(16,35,78,0.82), rgba(7,15,38,0.9));border:1px solid rgba(243,201,105,0.4);border-radius:28px;padding:36px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.5), inset 0 0 42px rgba(243,201,105,0.08);margin-bottom:38px;}
+  .hadith-ar{font-family:'Amiri',serif;font-size:clamp(26px,5vw,40px);line-height:2.05;color:#fff3cc;margin:0 0 18px;text-shadow:0 0 20px rgba(243,201,105,0.35);}
+  .hadith-ur{font-size:clamp(16px,2.4vw,19px);line-height:2.35;color:var(--silver);margin:0 0 12px;}
+  .hadith-ref{font-size:13px;color:var(--gold);line-height:2;}
+  .vows-title{text-align:center;font-size:clamp(21px,3.8vw,28px);color:var(--gold);line-height:2.2;margin:0 0 22px;}
+  .timeline{position:relative;padding-right:28px;margin-bottom:38px;}
+  .timeline::before{content:"";position:absolute;top:12px;bottom:12px;right:9px;width:2px;background:linear-gradient(180deg, transparent, var(--gold), rgba(220,232,255,0.4), transparent);}
+  .vow{position:relative;background:rgba(12,27,62,0.72);border:1px solid rgba(220,232,255,0.18);border-radius:20px;padding:22px 24px;margin-bottom:18px;backdrop-filter:blur(8px);transition:border-color .3s, transform .3s;}
+  .vow:hover{border-color:rgba(243,201,105,0.55);transform:translateX(-4px);}
+  .vow::before{content:"✦";position:absolute;right:-28px;top:24px;width:20px;height:20px;display:grid;place-items:center;color:var(--gold);background:var(--night);border-radius:50%;font-size:13px;box-shadow:0 0 14px rgba(243,201,105,0.65);}
+  .vow h3{margin:0 0 6px;color:#fff2c9;font-size:19.5px;line-height:2.2;}
+  .vow p{margin:0;color:var(--muted);font-size:15.5px;line-height:2.35;}
+  .closing-sky{text-align:center;padding:30px 24px;border-radius:26px;background:rgba(11,25,58,0.74);border:1px solid rgba(243,201,105,0.3);}
+  .closing-sky p{margin:0 0 12px;font-size:clamp(16px,2.4vw,18.5px);line-height:2.4;color:#eef4ff;}
+  .closing-sky .hint{font-size:13px;color:var(--gold);margin:0;opacity:.85;}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .85s ease, transform .85s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(max-width:640px){
+    .hadith-card,.vow,.closing-sky{padding:22px 18px;}
+  }
+  
+    .islamic-nav-pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(8, 17, 42, 0.88);border:1px solid rgba(243, 201, 105, 0.36);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,0.32);font-family:'Noto Nastaliq Urdu',serif;color:#eaf0ff;max-width:calc(100vw - 24px);}
+    .islamic-nav-pill a,.islamic-nav-pill button{background:transparent;border:none;color:#eaf0ff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;text-decoration:none;font-family:inherit;font-size:13px;line-height:1.9;transition:background .25s,color .25s;white-space:nowrap;}
+    .islamic-nav-pill a:hover,.islamic-nav-pill button:hover{background:rgba(255,255,255,0.1);color:#f3c969;}
+    .islamic-nav-pill .nav-menu-btn{border:1px solid rgba(243, 201, 105, 0.36);padding:3px 13px;color:#f3c969;font-weight:600;}
+    .islamic-nav-overlay{position:fixed;inset:0;z-index:950;background:rgba(4, 9, 24, 0.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+    .islamic-nav-overlay.open{opacity:1;pointer-events:auto;}
+    .islamic-nav-drawer{width:100%;max-width:680px;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg, #0b193c, #050c1f);border:1px solid rgba(243, 201, 105, 0.36);border-radius:24px;padding:24px 20px;color:#eaf0ff;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+    .islamic-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(243, 201, 105, 0.36);}
+    .islamic-nav-head h3{margin:0;font-size:19px;line-height:2;color:#f3c969;font-weight:600;}
+    .islamic-nav-close{background:transparent;border:1px solid rgba(243, 201, 105, 0.36);color:#eaf0ff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+    .nav-grid-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;text-decoration:none;color:#eaf0ff;border:1px solid transparent;background:rgba(255,255,255,0.04);transition:transform .2s,border-color .2s,background .2s;}
+    .nav-grid-item:hover,.nav-grid-item.active{border-color:#f3c969;background:rgba(255,255,255,0.09);transform:translateY(-2px);}
+    .nav-num{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243, 201, 105, 0.36);color:#f3c969;font-size:13px;}
+    .nav-meta{display:flex;flex-direction:column;min-width:0;}
+    .nav-meta strong{font-size:14px;line-height:2.1;font-weight:600;}
+    .nav-meta small{font-size:11px;opacity:.75;line-height:1.7;}
+    @media(max-width:480px){.islamic-nav-pill{padding:6px 9px;gap:4px;}.islamic-nav-pill a,.islamic-nav-pill button{font-size:12px;padding:3px 8px;}.nav-grid{grid-template-columns:1fr;}}
+    
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <div class="crescent-wrap reveal">
+    <svg class="crescent" viewBox="0 0 80 80" fill="none">
+      <path d="M52 14a28 28 0 1 0 14 48 22 22 0 1 1-14-48Z" fill="url(#cg)"/>
+      <circle cx="56" cy="24" r="2.6" fill="#fff6d6"/>
+      <defs><linearGradient id="cg" x1="16" y1="14" x2="62" y2="66"><stop offset="0%" stop-color="#fff4cc"/><stop offset="100%" stop-color="#e5b149"/></linearGradient></defs>
+    </svg>
+  </div>
+  <header class="hero reveal">
+    <h1>بہترین مرد</h1>
+    <p>اسلام نے مرد کی عظمت اور شرافت کا پیمانہ دولت، طاقت یا شہرت کو نہیں بنایا — بلکہ رسول اللہ ﷺ نے مرد کی بھلائی کا سب سے بڑا معیار اس کا اپنی بیوی کے ساتھ حُسنِ سلوک قرار دیا۔</p>
+  </header>
+
+  <section class="hadith-card reveal">
+    <p class="hadith-ar">خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي</p>
+    <p class="hadith-ur">’’تم میں سب سے بہتر وہ ہے جو اپنے گھر والوں (بیوی) کے حق میں سب سے بہتر ہو، اور میں اپنے گھر والوں کے لیے تم سب سے بہتر ہوں۔‘‘</p>
+    <div class="hadith-ref">جامع الترمذی — حدیث ۳۸۹۵ (روایت حضرت عائشہ صدیقہ رضی اللہ عنہا)</div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="vows-title">اس سنت کی روشنی میں تم سے میرے چار عہد</h2>
+    <div class="timeline">
+      <div class="vow">
+        <h3>۱۔ نرم لہجہ اور عزتِ نفس</h3>
+        <p>دنیا کے سامنے بھی اور تنہائی میں بھی، تمہارے لیے میرے الفاظ ہمیشہ محبت، احترام اور وقار سے بھرے رہیں گے۔</p>
+      </div>
+      <div class="vow">
+        <h3>۲۔ تمہاری بات کو دل سے سننا</h3>
+        <p>تمہاری خوشیوں میں سب سے پہلے مسکرانا، اور تمہاری تھکن یا پریشانی میں تمہارا سب سے مضبوط سہارا بننا میرا فرض بھی ہے اور میری خوشی بھی۔</p>
+      </div>
+      <div class="vow">
+        <h3>۳۔ صبر، درگزر اور وفا</h3>
+        <p>زندگی کے ہر موسم میں تمہارا ہاتھ مضبوطی سے تھامے رکھنا، اور چھوٹی چھوٹی باتوں پر نہیں بلکہ تمہاری محبت اور خوبیوں پر نظر رکھنا۔</p>
+      </div>
+      <div class="vow">
+        <h3>۴۔ اللہ کے سامنے تمہارا حق ادا کرنا</h3>
+        <p>میری خواہش ہے کہ اللہ کے نزدیک بھی میں تمہارے حق میں بہترین شوہر لکھا جاؤں — کیونکہ تمہاری خوشی میرے ایمان کی خوبصورتی ہے۔</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-sky reveal">
+    <p>تم میری زندگی کی وہ روشنی ہو جس کے لیے میں ہر روز بہتر انسان بننا چاہتا ہوں۔</p>
+    <p class="hint">آسمان پر انگلی پھیریں یا چھوئیں — ستاروں کی کہکشاں جُڑتی جائے گی ✦</p>
+  </section>
+</main>
+
+    <nav class="islamic-nav-pill" aria-label="صفحات کی رہنمائی">
+      <a href="libas.html" title="ایک دوسرے کا لباس">→ پچھلا</a>
+      <button type="button" class="nav-menu-btn" id="openNavMenu">۱۰ صفحات (۳/۱۰)</button>
+      <a href="qawareer.html" title="رفقاً بالقواریر">اگلا ←</a>
+    </nav>
+    <div class="islamic-nav-overlay" id="navOverlay" aria-hidden="true">
+      <div class="islamic-nav-drawer">
+        <div class="islamic-nav-head">
+          <h3>اسلام میں بیوی کا مقام — ۱۰ صفحات</h3>
+          <button type="button" class="islamic-nav-close" id="closeNavMenu" aria-label="بند کریں">✕</button>
+        </div>
+        <div class="nav-grid">
+    <a class="nav-grid-item" href="sakoon.html">
+      <span class="nav-num">۱</span>
+      <span class="nav-meta">
+        <strong>سکونِ قلب</strong>
+        <small>سورۃ الروم ۳۰:۲۱</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="libas.html">
+      <span class="nav-num">۲</span>
+      <span class="nav-meta">
+        <strong>ایک دوسرے کا لباس</strong>
+        <small>سورۃ البقرہ ۲:۱۸۷</small>
+      </span>
+    </a>
+    <a class="nav-grid-item active" href="khair.html">
+      <span class="nav-num">۳</span>
+      <span class="nav-meta">
+        <strong>بہترین مرد</strong>
+        <small>جامع الترمذی ۳۸۹۵</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qawareer.html">
+      <span class="nav-num">۴</span>
+      <span class="nav-meta">
+        <strong>رفقاً بالقواریر</strong>
+        <small>صحیح البخاری ۶۲۰۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="rahmat.html">
+      <span class="nav-num">۵</span>
+      <span class="nav-meta">
+        <strong>گھر کی رحمت و برکت</strong>
+        <small>صحیح مسلم</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="sunnat-e-mohabbat.html">
+      <span class="nav-num">۶</span>
+      <span class="nav-meta">
+        <strong>سنتِ محبت</strong>
+        <small>اسوۂ حسنہ ﷺ</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qurratul-ain.html">
+      <span class="nav-num">۷</span>
+      <span class="nav-meta">
+        <strong>قُرّۃُ العین</strong>
+        <small>سورۃ الفرقان ۲۵:۷۴</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="izzat.html">
+      <span class="nav-num">۸</span>
+      <span class="nav-meta">
+        <strong>عزت و وقار</strong>
+        <small>سورۃ النساء ۴:۱۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="jannat.html">
+      <span class="nav-num">۹</span>
+      <span class="nav-meta">
+        <strong>جنت کا ساتھ</strong>
+        <small>سورۃ الزخرف ۴۳:۷۰</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="dua-e-ishq.html">
+      <span class="nav-num">۱۰</span>
+      <span class="nav-meta">
+        <strong>تمہارے نام میری دعا</strong>
+        <small>دعائے محبت</small>
+      </span>
+    </a></div>
+      </div>
+    </div>
+<script>
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const c=document.getElementById('sky'),ctx=c.getContext('2d');
+  let W=0,H=0,dpr=1;
+  const mobile=window.innerWidth<768;
+  const stars=Array.from({length:mobile?55:110},()=>({
+    x:Math.random(),y:Math.random(),vx:(Math.random()-0.5)*0.00015,vy:(Math.random()-0.5)*0.00015,
+    r:Math.random()*1.7+0.5,ph:Math.random()*Math.PI*2,gold:Math.random()<0.32
+  }));
+  const trails=[];
+  const pointer={x:-999,y:-999,active:false};
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+
+  function addSpark(x,y,n){
+    for(let i=0;i<n;i++){
+      const ang=Math.random()*Math.PI*2,sp=Math.random()*1.6+0.3;
+      trails.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,r:Math.random()*2+0.8});
+    }
+  }
+  window.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;if(Math.random()<0.35)addSpark(e.clientX,e.clientY,1);});
+  window.addEventListener('pointerdown',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true;addSpark(e.clientX,e.clientY,mobile?7:12);});
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    const maxDist=mobile?115:145;
+    for(const s of stars){
+      s.x+=s.vx;s.y+=s.vy;s.ph+=0.025;
+      if(s.x<0)s.x=1;if(s.x>1)s.x=0;if(s.y<0)s.y=1;if(s.y>1)s.y=0;
+      const sx=s.x*W,sy=s.y*H;
+      const op=0.35+0.55*(0.5+0.5*Math.sin(s.ph));
+      ctx.fillStyle=s.gold?('rgba(243,201,105,'+op.toFixed(3)+')'):('rgba(220,232,255,'+op.toFixed(3)+')');
+      ctx.beginPath();ctx.arc(sx,sy,s.r,0,Math.PI*2);ctx.fill();
+
+      if(pointer.active){
+        const dx=sx-pointer.x,dy=sy-pointer.y,d=Math.hypot(dx,dy);
+        if(d<maxDist){
+          ctx.strokeStyle='rgba(243,201,105,'+((1-d/maxDist)*0.38).toFixed(3)+')';
+          ctx.lineWidth=0.9;
+          ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(pointer.x,pointer.y);ctx.stroke();
+        }
+      }
+    }
+    for(let i=trails.length-1;i>=0;i--){
+      const p=trails[i];
+      p.x+=p.vx;p.y+=p.vy;p.life-=0.024;
+      if(p.life<=0){trails.splice(i,1);continue;}
+      ctx.fillStyle='rgba(255,235,175,'+p.life.toFixed(3)+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+    (function(){
+      const ov=document.getElementById('navOverlay'),op=document.getElementById('openNavMenu'),cl=document.getElementById('closeNavMenu');
+      if(!ov||!op||!cl)return;
+      const toggle=(s)=>{ov.classList.toggle('open',s);ov.setAttribute('aria-hidden',String(!s));};
+      op.addEventListener('click',()=>toggle(true));
+      cl.addEventListener('click',()=>toggle(false));
+      ov.addEventListener('click',(e)=>{if(e.target===ov)toggle(false);});
+      document.addEventListener('keydown',(e)=>{if(e.key==='Escape')toggle(false);});
+    })();
+</script>
+</body>
+</html>

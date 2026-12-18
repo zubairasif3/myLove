@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنتِ محبت — اسوۂ حسنہ ﷺ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#3a0d1a;
+    --maroon-deep:#22060e;
+    --parchment:#fbf2e2;
+    --parchment-2:#f2e2c4;
+    --gold:#c99236;
+    --gold-light:#f3d289;
+    --ink:#36131c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;background:radial-gradient(circle at 50% 10%, #5a172b 0%, #340b17 55%, #1d050c 100%);color:var(--parchment);font-family:'Noto Nastaliq Urdu',serif;min-height:100vh;}
+  canvas#goldleaf{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  main{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:54px 20px 124px;}
+  .folio{background:linear-gradient(180deg, #fdf6e9 0%, #f5e6cc 100%);color:var(--ink);border-radius:30px;padding:40px 30px;border:2px solid var(--gold);box-shadow:0 30px 70px rgba(0,0,0,0.52), inset 0 0 0 7px rgba(201,146,54,0.18);position:relative;overflow:hidden;}
+  .tazhib-corner{position:absolute;width:64px;height:64px;pointer-events:none;opacity:.85;}
+  .tc-tr{top:10px;right:10px;}
+  .tc-tl{top:10px;left:10px;transform:scaleX(-1);}
+  .tc-br{bottom:10px;right:10px;transform:scaleY(-1);}
+  .tc-bl{bottom:10px;left:10px;transform:scale(-1);}
+  .folio-head{text-align:center;margin-bottom:28px;}
+  .folio-head .kicker{display:inline-block;padding:3px 16px;border-radius:999px;background:rgba(90,23,43,0.09);border:1px solid rgba(201,146,54,0.5);color:#6c1b31;font-size:13px;line-height:2.1;margin-bottom:10px;}
+  .folio-head h1{margin:4px 0 10px;font-size:clamp(32px,6.2vw,52px);line-height:2.15;color:#5c1327;font-weight:700;}
+  .folio-head p{margin:0 auto;max-width:640px;font-size:clamp(15.5px,2.3vw,18.5px);line-height:2.35;color:#5f3540;}
+  .chapter-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 22px;}
+  .ch-tab{background:rgba(92,19,39,0.06);border:1px solid rgba(201,146,54,0.45);border-radius:16px;padding:12px 10px;cursor:pointer;font-family:inherit;color:#5c1327;transition:all .25s ease;text-align:center;}
+  .ch-tab span{display:block;font-size:12px;color:#9d6b1b;line-height:1.9;}
+  .ch-tab strong{display:block;font-size:14.5px;line-height:2.1;}
+  .ch-tab:hover,.ch-tab.active{background:#5c1327;color:#fbf2e2;border-color:#5c1327;transform:translateY(-3px);box-shadow:0 10px 24px rgba(92,19,39,0.28);}
+  .ch-tab.active span{color:var(--gold-light);}
+  .chapter-stage{background:rgba(255,252,245,0.88);border:1px solid rgba(201,146,54,0.5);border-radius:22px;padding:30px 26px;margin-bottom:30px;min-height:230px;transition:opacity .3s ease;}
+  .chapter-stage .ch-ar{font-family:'Amiri',serif;font-size:clamp(24px,4.5vw,34px);line-height:2;color:#5c1327;text-align:center;margin:0 0 12px;}
+  .chapter-stage h2{margin:0 0 10px;font-size:clamp(20px,3.6vw,26px);line-height:2.2;color:#6d1830;text-align:center;}
+  .chapter-stage p{margin:0 0 12px;font-size:clamp(15.5px,2.3vw,18px);line-height:2.4;color:#3d1b24;}
+  .chapter-stage .ch-ref{font-size:13px;color:#9b6718;text-align:center;line-height:2;margin-top:8px;}
+  .personal-seal{background:linear-gradient(145deg, #5c1327, #350916);color:#fbf2e2;border-radius:22px;padding:28px 24px;border:1px solid rgba(243,210,137,0.45);text-align:center;}
+  .personal-seal h3{margin:0 0 10px;font-size:clamp(21px,3.6vw,27px);line-height:2.2;color:var(--gold-light);}
+  .personal-seal p{margin:0;font-size:clamp(15.5px,2.3vw,18px);line-height:2.4;color:#f8ebd5;}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(max-width:700px){
+    .folio{padding:56px 18px 28px;}
+    .chapter-tabs{grid-template-columns:repeat(2,1fr);}
+    .chapter-stage{padding:22px 16px;}
+  }
+  
+    .islamic-nav-pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(58, 14, 27, 0.88);border:1px solid rgba(212, 162, 76, 0.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,0.32);font-family:'Noto Nastaliq Urdu',serif;color:#fbf2e2;max-width:calc(100vw - 24px);}
+    .islamic-nav-pill a,.islamic-nav-pill button{background:transparent;border:none;color:#fbf2e2;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;text-decoration:none;font-family:inherit;font-size:13px;line-height:1.9;transition:background .25s,color .25s;white-space:nowrap;}
+    .islamic-nav-pill a:hover,.islamic-nav-pill button:hover{background:rgba(255,255,255,0.1);color:#f4d38c;}
+    .islamic-nav-pill .nav-menu-btn{border:1px solid rgba(212, 162, 76, 0.45);padding:3px 13px;color:#f4d38c;font-weight:600;}
+    .islamic-nav-overlay{position:fixed;inset:0;z-index:950;background:rgba(33, 7, 15, 0.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+    .islamic-nav-overlay.open{opacity:1;pointer-events:auto;}
+    .islamic-nav-drawer{width:100%;max-width:680px;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg, #4a1222, #260811);border:1px solid rgba(212, 162, 76, 0.45);border-radius:24px;padding:24px 20px;color:#fbf2e2;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+    .islamic-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(212, 162, 76, 0.45);}
+    .islamic-nav-head h3{margin:0;font-size:19px;line-height:2;color:#f4d38c;font-weight:600;}
+    .islamic-nav-close{background:transparent;border:1px solid rgba(212, 162, 76, 0.45);color:#fbf2e2;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+    .nav-grid-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;text-decoration:none;color:#fbf2e2;border:1px solid transparent;background:rgba(255,255,255,0.04);transition:transform .2s,border-color .2s,background .2s;}
+    .nav-grid-item:hover,.nav-grid-item.active{border-color:#f4d38c;background:rgba(255,255,255,0.09);transform:translateY(-2px);}
+    .nav-num{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(212, 162, 76, 0.45);color:#f4d38c;font-size:13px;}
+    .nav-meta{display:flex;flex-direction:column;min-width:0;}
+    .nav-meta strong{font-size:14px;line-height:2.1;font-weight:600;}
+    .nav-meta small{font-size:11px;opacity:.75;line-height:1.7;}
+    @media(max-width:480px){.islamic-nav-pill{padding:6px 9px;gap:4px;}.islamic-nav-pill a,.islamic-nav-pill button{font-size:12px;padding:3px 8px;}.nav-grid{grid-template-columns:1fr;}}
+    
+</style>
+</head>
+<body>
+<canvas id="goldleaf" aria-hidden="true"></canvas>
+<main>
+  <article class="folio reveal">
+    <svg class="tazhib-corner tc-tr" viewBox="0 0 64 64" fill="none"><path d="M62 2H18C9 2 2 9 2 18v44" stroke="#c99236" stroke-width="2"/><path d="M56 10H24c-8 0-14 6-14 14v32" stroke="#5c1327" stroke-width="1" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="5" fill="#c99236" fill-opacity=".28" stroke="#c99236"/></svg>
+    <svg class="tazhib-corner tc-tl" viewBox="0 0 64 64" fill="none"><path d="M62 2H18C9 2 2 9 2 18v44" stroke="#c99236" stroke-width="2"/><path d="M56 10H24c-8 0-14 6-14 14v32" stroke="#5c1327" stroke-width="1" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="5" fill="#c99236" fill-opacity=".28" stroke="#c99236"/></svg>
+    <svg class="tazhib-corner tc-br" viewBox="0 0 64 64" fill="none"><path d="M62 2H18C9 2 2 9 2 18v44" stroke="#c99236" stroke-width="2"/><path d="M56 10H24c-8 0-14 6-14 14v32" stroke="#5c1327" stroke-width="1" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="5" fill="#c99236" fill-opacity=".28" stroke="#c99236"/></svg>
+    <svg class="tazhib-corner tc-bl" viewBox="0 0 64 64" fill="none"><path d="M62 2H18C9 2 2 9 2 18v44" stroke="#c99236" stroke-width="2"/><path d="M56 10H24c-8 0-14 6-14 14v32" stroke="#5c1327" stroke-width="1" stroke-dasharray="3 3"/><circle cx="18" cy="18" r="5" fill="#c99236" fill-opacity=".28" stroke="#c99236"/></svg>
+
+    <header class="folio-head">
+      <span class="kicker">✦ اسوۂ رسول ﷺ میں محبت و لطافت کی جھلکیاں ✦</span>
+      <h1>سنتِ محبت</h1>
+      <p>سیرتِ نبوی ﷺ ہمیں بتاتی ہے کہ اپنی بیوی سے کھل کر محبت کرنا، اس کا دل رکھنا، اور چھوٹے چھوٹے انداز سے اپنائیت جتانا کمزوری نہیں — بلکہ سب سے حسین سنت ہے۔</p>
+    </header>
+
+    <div class="chapter-tabs" role="tablist">
+      <button type="button" class="ch-tab active" data-ch="0"><span>باب اول</span><strong>پیالے کی وہی جگہ</strong></button>
+      <button type="button" class="ch-tab" data-ch="1"><span>باب دوم</span><strong>محبت کا رزق</strong></button>
+      <button type="button" class="ch-tab" data-ch="2"><span>باب سوم</span><strong>پیار بھرا نام</strong></button>
+      <button type="button" class="ch-tab" data-ch="3"><span>باب چہارم</span><strong>گھر میں ساتھ</strong></button>
+    </div>
+
+    <section class="chapter-stage" id="chapterStage">
+      <p class="ch-ar">فَيَضَعُ فَاهُ عَلَى مَوْضِعِ فِيَّ</p>
+      <h2>ایک ہی پیالے سے محبت کا اظہار</h2>
+      <p>حضرت عائشہ رضی اللہ عنہا فرماتی ہیں کہ میں پیالے سے پانی پیتی اور پھر وہ پیالہ رسول اللہ ﷺ کو پیش کرتی، تو آپ ﷺ جان بوجھ کر اپنے لب مبارک پیالے کی عین اسی جگہ رکھ کر پانی نوش فرماتے جہاں میں نے لب رکھے ہوتے تھے۔</p>
+      <p>کتنی لطیف اور رومانوی سنت ہے! محبت صرف بڑے وعدوں میں نہیں، بلکہ روزمرہ کے انہی چھوٹے، دل کو چھو لینے والے انداز میں بستی ہے۔</p>
+      <div class="ch-ref">صحیح مسلم — حدیث ۳۰۰</div>
+    </section>
+
+    <section class="personal-seal">
+      <h3>میری تم سے محبت کی راہ</h3>
+      <p>میں اپنی محبت کو اسی سنتِ نبوی ﷺ کے رنگ میں رنگنا چاہتا ہوں — جہاں ہر روز تمہیں یہ احساس ملے کہ تم میرے دل کی ملکہ ہو، میری عزت ہو، اور میری سب سے پیاری ساتھی ہو۔</p>
+    </section>
+  </article>
+</main>
+
+    <nav class="islamic-nav-pill" aria-label="صفحات کی رہنمائی">
+      <a href="rahmat.html" title="گھر کی رحمت و برکت">→ پچھلا</a>
+      <button type="button" class="nav-menu-btn" id="openNavMenu">۱۰ صفحات (۶/۱۰)</button>
+      <a href="qurratul-ain.html" title="قُرّۃُ العین">اگلا ←</a>
+    </nav>
+    <div class="islamic-nav-overlay" id="navOverlay" aria-hidden="true">
+      <div class="islamic-nav-drawer">
+        <div class="islamic-nav-head">
+          <h3>اسلام میں بیوی کا مقام — ۱۰ صفحات</h3>
+          <button type="button" class="islamic-nav-close" id="closeNavMenu" aria-label="بند کریں">✕</button>
+        </div>
+        <div class="nav-grid">
+    <a class="nav-grid-item" href="sakoon.html">
+      <span class="nav-num">۱</span>
+      <span class="nav-meta">
+        <strong>سکونِ قلب</strong>
+        <small>سورۃ الروم ۳۰:۲۱</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="libas.html">
+      <span class="nav-num">۲</span>
+      <span class="nav-meta">
+        <strong>ایک دوسرے کا لباس</strong>
+        <small>سورۃ البقرہ ۲:۱۸۷</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="khair.html">
+      <span class="nav-num">۳</span>
+      <span class="nav-meta">
+        <strong>بہترین مرد</strong>
+        <small>جامع الترمذی ۳۸۹۵</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qawareer.html">
+      <span class="nav-num">۴</span>
+      <span class="nav-meta">
+        <strong>رفقاً بالقواریر</strong>
+        <small>صحیح البخاری ۶۲۰۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="rahmat.html">
+      <span class="nav-num">۵</span>
+      <span class="nav-meta">
+        <strong>گھر کی رحمت و برکت</strong>
+        <small>صحیح مسلم</small>
+      </span>
+    </a>
+    <a class="nav-grid-item active" href="sunnat-e-mohabbat.html">
+      <span class="nav-num">۶</span>
+      <span class="nav-meta">
+        <strong>سنتِ محبت</strong>
+        <small>اسوۂ حسنہ ﷺ</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qurratul-ain.html">
+      <span class="nav-num">۷</span>
+      <span class="nav-meta">
+        <strong>قُرّۃُ العین</strong>
+        <small>سورۃ الفرقان ۲۵:۷۴</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="izzat.html">
+      <span class="nav-num">۸</span>
+      <span class="nav-meta">
+        <strong>عزت و وقار</strong>
+        <small>سورۃ النساء ۴:۱۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="jannat.html">
+      <span class="nav-num">۹</span>
+      <span class="nav-meta">
+        <strong>جنت کا ساتھ</strong>
+        <small>سورۃ الزخرف ۴۳:۷۰</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="dua-e-ishq.html">
+      <span class="nav-num">۱۰</span>
+      <span class="nav-meta">
+        <strong>تمہارے نام میری دعا</strong>
+        <small>دعائے محبت</small>
+      </span>
+    </a></div>
+      </div>
+    </div>
+<script>
+(function(){
+  const chapters=[
+    {
+      ar:'فَيَضَعُ فَاهُ عَلَى مَوْضِعِ فِيَّ',
+      title:'ایک ہی پیالے سے محبت کا اظہار',
+      p1:'حضرت عائشہ رضی اللہ عنہا فرماتی ہیں کہ میں پیالے سے پانی پیتی اور پھر وہ پیالہ رسول اللہ ﷺ کو پیش کرتی، تو آپ ﷺ جان بوجھ کر اپنے لب مبارک پیالے کی عین اسی جگہ رکھ کر پانی نوش فرماتے جہاں میں نے لب رکھے ہوتے تھے۔',
+      p2:'کتنی لطیف اور رومانوی سنت ہے! محبت صرف بڑے وعدوں میں نہیں، بلکہ روزمرہ کے انہی چھوٹے، دل کو چھو لینے والے انداز میں بستی ہے۔',
+      ref:'صحیح مسلم — حدیث ۳۰۰'
+    },
+    {
+      ar:'إِنِّي قَدْ رُزِقْتُ حُبَّهَا',
+      title:'بیوی کی محبت اللہ کا عطا کردہ رزق ہے',
+      p1:'حضرت خدیجہ رضی اللہ عنہا کے وصال کے برسوں بعد بھی رسول اللہ ﷺ انہیں نہایت محبت سے یاد فرماتے اور ان کی سہیلیوں کو تحائف بھجواتے۔ جب ان کا ذکر آیا تو آپ ﷺ نے فرمایا: ’’بے شک مجھے ان کی محبت اللہ کی طرف سے رزق بنا کر عطا کی گئی ہے۔‘‘',
+      p2:'تمہاری محبت بھی میرے لیے اللہ کا عطا کردہ سب سے خوبصورت رزق ہے — جس کا شکر ہر دھڑکن کے ساتھ واجب ہے۔',
+      ref:'صحیح مسلم — حدیث ۲۴۳۵'
+    },
+    {
+      ar:'يَا عَائِشُ',
+      title:'محبت بھرے نام اور دلجوئی',
+      p1:'رسول اللہ ﷺ حضرت عائشہ رضی اللہ عنہا کو محبت سے ’’یا عائش‘‘ کہہ کر پکارتے، ان کے ساتھ دوڑ لگاتے، اور ان کی خوشی کا بے حد خیال رکھتے۔',
+      p2:'اپنی بیوی کو پیار بھرے نام سے پکارنا اور اس کے چہرے پر مسکراہٹ بکھیرنا سنتِ رسول ﷺ ہے — اور تمہاری مسکراہٹ میری سب سے بڑی خوشی ہے۔',
+      ref:'صحیح البخاری و سیرتِ طیبہ ﷺ'
+    },
+    {
+      ar:'كَانَ فِي مِهْنَةِ أَهْلِهِ',
+      title:'گھر کے کاموں میں محبت بھرا ساتھ',
+      p1:'حضرت عائشہ رضی اللہ عنہا سے پوچھا گیا کہ نبی ﷺ گھر میں کیا کرتے تھے؟ فرمایا: آپ ﷺ اپنے گھر والوں کے کام کاج میں ہاتھ بٹاتے رہتے تھے، اور جب نماز کا وقت ہوتا تو نماز کے لیے تشریف لے جاتے۔',
+      p2:'سچی محبت صرف لفظوں میں نہیں، ایک دوسرے کا بوجھ بانٹنے اور گھر کو مل کر جنت بنانے میں ہے۔',
+      ref:'صحیح البخاری — حدیث ۶۷۶'
+    }
+  ];
+  const stage=document.getElementById('chapterStage');
+  document.querySelectorAll('.ch-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.ch-tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const d=chapters[Number(btn.dataset.ch)];
+      stage.style.opacity='0';
+      setTimeout(()=>{
+        stage.innerHTML='<p class="ch-ar">'+d.ar+'</p><h2>'+d.title+'</h2><p>'+d.p1+'</p><p>'+d.p2+'</p><div class="ch-ref">'+d.ref+'</div>';
+        stage.style.opacity='1';
+      },190);
+    });
+  });
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const c=document.getElementById('goldleaf'),ctx=c.getContext('2d');
+  let W=0,H=0,dpr=1;
+  const mobile=window.innerWidth<768;
+  const bits=Array.from({length:mobile?24:46},()=>({
+    x:Math.random(),y:Math.random(),r:Math.random()*3+1.2,vy:Math.random()*0.0003+0.00012,vx:(Math.random()-0.5)*0.00018,rot:Math.random()*Math.PI*2,vr:(Math.random()-0.5)*0.02,petal:Math.random()<0.35
+  }));
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const b of bits){
+      b.y+=b.vy;b.x+=b.vx+Math.sin(b.rot)*0.0001;b.rot+=b.vr;
+      if(b.y>1.04){b.y=-0.04;b.x=Math.random();}
+      ctx.save();ctx.translate(b.x*W,b.y*H);ctx.rotate(b.rot);
+      if(b.petal){
+        ctx.fillStyle='rgba(196,62,96,0.28)';
+        ctx.beginPath();ctx.ellipse(0,0,b.r*2.2,b.r*1.1,0,0,Math.PI*2);ctx.fill();
+      }else{
+        ctx.fillStyle='rgba(243,210,137,0.42)';
+        ctx.fillRect(-b.r,-b.r,b.r*1.8,b.r*1.8);
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+    (function(){
+      const ov=document.getElementById('navOverlay'),op=document.getElementById('openNavMenu'),cl=document.getElementById('closeNavMenu');
+      if(!ov||!op||!cl)return;
+      const toggle=(s)=>{ov.classList.toggle('open',s);ov.setAttribute('aria-hidden',String(!s));};
+      op.addEventListener('click',()=>toggle(true));
+      cl.addEventListener('click',()=>toggle(false));
+      ov.addEventListener('click',(e)=>{if(e.target===ov)toggle(false);});
+      document.addEventListener('keydown',(e)=>{if(e.key==='Escape')toggle(false);});
+    })();
+</script>
+</body>
+</html>

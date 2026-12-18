@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گھر کی رحمت و برکت — صحیح مسلم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dawn1:#2a1314;
+    --dawn2:#6a2c29;
+    --dawn3:#c86f4c;
+    --gold:#ffd79a;
+    --cream:#fff7ed;
+    --soft:#f6dac5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;background:linear-gradient(180deg, #241013 0%, #522223 36%, #8f4236 70%, #c87650 100%);color:var(--cream);font-family:'Noto Nastaliq Urdu',serif;min-height:100vh;}
+  canvas#dawn{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:62px 20px 126px;}
+  .sun-orb{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle, #fff8de 0%, #ffd28a 45%, rgba(255,176,102,0.12) 78%, transparent 100%);box-shadow:0 0 60px rgba(255,210,138,0.65);animation:pulseSun 5s ease-in-out infinite;}
+  @keyframes pulseSun{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  .hero{text-align:center;margin-bottom:36px;}
+  .hero h1{margin:0 0 12px;font-size:clamp(34px,6.5vw,56px);line-height:2.15;color:#fff6e2;text-shadow:0 4px 26px rgba(42,19,20,0.45);}
+  .hero p{font-size:clamp(16px,2.4vw,19.5px);line-height:2.35;color:var(--soft);max-width:650px;margin:0 auto;}
+  .hadith-dawn{background:rgba(42,16,18,0.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,215,154,0.42);border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 24px 56px rgba(34,12,12,0.38);margin-bottom:36px;}
+  .hadith-ar{font-family:'Amiri',serif;font-size:clamp(26px,5.2vw,40px);line-height:2.05;color:#fff4d4;margin:0 0 16px;}
+  .hadith-ur{font-size:clamp(16px,2.4vw,19px);line-height:2.35;color:#fff4e8;margin:0 0 10px;}
+  .hadith-ref{font-size:13px;color:var(--gold);line-height:2;}
+  .blessing-stack{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:36px;}
+  .blessing{background:rgba(46,19,20,0.56);backdrop-filter:blur(12px);border:1px solid rgba(255,222,175,0.3);border-radius:24px;padding:24px 22px;transition:transform .3s ease, background .3s ease;}
+  .blessing:hover{transform:translateY(-4px);background:rgba(58,24,24,0.72);}
+  .blessing .tag{display:inline-block;padding:2px 12px;border-radius:999px;background:rgba(255,215,154,0.18);color:var(--gold);font-size:12px;line-height:2;margin-bottom:6px;}
+  .blessing h3{margin:0 0 6px;font-size:20px;line-height:2.2;color:#fff4dc;}
+  .blessing p{margin:0;font-size:15.5px;line-height:2.35;color:#fae5d4;}
+  .sunrise-letter{background:linear-gradient(160deg, rgba(255,248,236,0.94), rgba(255,235,212,0.92));color:#3d1b18;border-radius:28px;padding:34px 28px;box-shadow:0 24px 54px rgba(56,20,16,0.3);}
+  .sunrise-letter h2{margin:0 0 12px;font-size:clamp(22px,4vw,30px);line-height:2.2;color:#7a2e25;}
+  .sunrise-letter p{margin:0 0 14px;font-size:clamp(15.5px,2.3vw,18px);line-height:2.4;color:#4a2520;}
+  .sunrise-letter .sig{margin-top:16px;padding-top:14px;border-top:1px solid rgba(122,46,37,0.22);color:#8f3a2e;font-size:16.5px;line-height:2.2;}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .85s ease, transform .85s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(max-width:680px){
+    .blessing-stack{grid-template-columns:1fr;}
+    .hadith-dawn,.sunrise-letter{padding:24px 18px;}
+  }
+  
+    .islamic-nav-pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(56, 25, 22, 0.86);border:1px solid rgba(248, 198, 134, 0.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,0.32);font-family:'Noto Nastaliq Urdu',serif;color:#fff5e9;max-width:calc(100vw - 24px);}
+    .islamic-nav-pill a,.islamic-nav-pill button{background:transparent;border:none;color:#fff5e9;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;text-decoration:none;font-family:inherit;font-size:13px;line-height:1.9;transition:background .25s,color .25s;white-space:nowrap;}
+    .islamic-nav-pill a:hover,.islamic-nav-pill button:hover{background:rgba(255,255,255,0.1);color:#ffd59a;}
+    .islamic-nav-pill .nav-menu-btn{border:1px solid rgba(248, 198, 134, 0.42);padding:3px 13px;color:#ffd59a;font-weight:600;}
+    .islamic-nav-overlay{position:fixed;inset:0;z-index:950;background:rgba(32, 13, 12, 0.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+    .islamic-nav-overlay.open{opacity:1;pointer-events:auto;}
+    .islamic-nav-drawer{width:100%;max-width:680px;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg, #4b211e, #24100f);border:1px solid rgba(248, 198, 134, 0.42);border-radius:24px;padding:24px 20px;color:#fff5e9;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+    .islamic-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(248, 198, 134, 0.42);}
+    .islamic-nav-head h3{margin:0;font-size:19px;line-height:2;color:#ffd59a;font-weight:600;}
+    .islamic-nav-close{background:transparent;border:1px solid rgba(248, 198, 134, 0.42);color:#fff5e9;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+    .nav-grid-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;text-decoration:none;color:#fff5e9;border:1px solid transparent;background:rgba(255,255,255,0.04);transition:transform .2s,border-color .2s,background .2s;}
+    .nav-grid-item:hover,.nav-grid-item.active{border-color:#ffd59a;background:rgba(255,255,255,0.09);transform:translateY(-2px);}
+    .nav-num{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(248, 198, 134, 0.42);color:#ffd59a;font-size:13px;}
+    .nav-meta{display:flex;flex-direction:column;min-width:0;}
+    .nav-meta strong{font-size:14px;line-height:2.1;font-weight:600;}
+    .nav-meta small{font-size:11px;opacity:.75;line-height:1.7;}
+    @media(max-width:480px){.islamic-nav-pill{padding:6px 9px;gap:4px;}.islamic-nav-pill a,.islamic-nav-pill button{font-size:12px;padding:3px 8px;}.nav-grid{grid-template-columns:1fr;}}
+    
+</style>
+</head>
+<body>
+<canvas id="dawn" aria-hidden="true"></canvas>
+<main>
+  <header class="hero reveal">
+    <div class="sun-orb" aria-hidden="true"></div>
+    <h1>گھر کی رحمت و برکت</h1>
+    <p>اسلام نے نیک بیوی کو دنیا کی تمام نعمتوں میں سب سے قیمتی متاع قرار دیا — اس کے قدموں سے گھر میں خیر، سکون اور فجر جیسی پاکیزہ روشنی اُترتی ہے۔</p>
+  </header>
+
+  <section class="hadith-dawn reveal">
+    <p class="hadith-ar">الدُّنْيَا مَتَاعٌ، وَخَيْرُ مَتَاعِ الدُّنْيَا الْمَرْأَةُ الصَّالِحَةُ</p>
+    <p class="hadith-ur">’’دنیا ایک متاع (سرمایہ) ہے، اور دنیا کی سب سے بہترین متاع نیک بیوی ہے۔‘‘</p>
+    <div class="hadith-ref">صحیح مسلم / ریاض الصالحین — حدیث ۲۸۰ (روایت حضرت عبداللہ بن عمرو رضی اللہ عنہما)</div>
+  </section>
+
+  <section class="blessing-stack reveal">
+    <article class="blessing">
+      <span class="tag">پہلی برکت</span>
+      <h3>نورِ خانہ</h3>
+      <p>اینٹ اور پتھر سے صرف مکان بنتا ہے؛ اسے گھر، جنت کا ٹکڑا اور روشنی کا مرکز تمہاری موجودگی بناتی ہے۔</p>
+    </article>
+    <article class="blessing">
+      <span class="tag">دوسری برکت</span>
+      <h3>رزق اور وقت میں خیر</h3>
+      <p>جس گھر میں بیوی کی عزت ہو اور اس کے لبوں پر دعا ہو، وہاں اللہ کی رحمت اور برکت بن مانگے برستی ہے۔</p>
+    </article>
+    <article class="blessing">
+      <span class="tag">تیسری برکت</span>
+      <h3>ایمان کی تکمیل</h3>
+      <p>نیک شریکِ حیات صرف دنیا کی ساتھی نہیں ہوتی بلکہ اللہ کی راہ میں، شکر اور صبر میں دل کو مضبوط رکھتی ہے۔</p>
+    </article>
+    <article class="blessing">
+      <span class="tag">چوتھی برکت</span>
+      <h3>ہر صبح کی تازگی</h3>
+      <p>تمہاری مسکراہٹ سے دن کا آغاز ہو تو ہر مشکل آسان اور ہر راستہ روشن لگنے لگتا ہے۔</p>
+    </article>
+  </section>
+
+  <section class="sunrise-letter reveal">
+    <h2>میری دنیا کی سب سے خوبصورت نعمت</h2>
+    <p>لوگ دنیا کی قیمتی چیزیں خزانوں میں ڈھونڈتے ہیں، اور اللہ نے مجھے دنیا کی سب سے بہترین متاع تمہاری صورت میں عطا کر دی۔</p>
+    <p>تم میرے گھر کی رونق ہو، میری دعاؤں کی قبولیت ہو، اور اللہ کی وہ خاص رحمت ہو جس کا شکر میں ساری زندگی ادا کرتا رہوں تب بھی کم ہے۔</p>
+    <div class="sig">تمہارے وجود پر ہر لمحہ شکر گزار ✦</div>
+  </section>
+</main>
+
+    <nav class="islamic-nav-pill" aria-label="صفحات کی رہنمائی">
+      <a href="qawareer.html" title="رفقاً بالقواریر">→ پچھلا</a>
+      <button type="button" class="nav-menu-btn" id="openNavMenu">۱۰ صفحات (۵/۱۰)</button>
+      <a href="sunnat-e-mohabbat.html" title="سنتِ محبت">اگلا ←</a>
+    </nav>
+    <div class="islamic-nav-overlay" id="navOverlay" aria-hidden="true">
+      <div class="islamic-nav-drawer">
+        <div class="islamic-nav-head">
+          <h3>اسلام میں بیوی کا مقام — ۱۰ صفحات</h3>
+          <button type="button" class="islamic-nav-close" id="closeNavMenu" aria-label="بند کریں">✕</button>
+        </div>
+        <div class="nav-grid">
+    <a class="nav-grid-item" href="sakoon.html">
+      <span class="nav-num">۱</span>
+      <span class="nav-meta">
+        <strong>سکونِ قلب</strong>
+        <small>سورۃ الروم ۳۰:۲۱</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="libas.html">
+      <span class="nav-num">۲</span>
+      <span class="nav-meta">
+        <strong>ایک دوسرے کا لباس</strong>
+        <small>سورۃ البقرہ ۲:۱۸۷</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="khair.html">
+      <span class="nav-num">۳</span>
+      <span class="nav-meta">
+        <strong>بہترین مرد</strong>
+        <small>جامع الترمذی ۳۸۹۵</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qawareer.html">
+      <span class="nav-num">۴</span>
+      <span class="nav-meta">
+        <strong>رفقاً بالقواریر</strong>
+        <small>صحیح البخاری ۶۲۰۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item active" href="rahmat.html">
+      <span class="nav-num">۵</span>
+      <span class="nav-meta">
+        <strong>گھر کی رحمت و برکت</strong>
+        <small>صحیح مسلم</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="sunnat-e-mohabbat.html">
+      <span class="nav-num">۶</span>
+      <span class="nav-meta">
+        <strong>سنتِ محبت</strong>
+        <small>اسوۂ حسنہ ﷺ</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qurratul-ain.html">
+      <span class="nav-num">۷</span>
+      <span class="nav-meta">
+        <strong>قُرّۃُ العین</strong>
+        <small>سورۃ الفرقان ۲۵:۷۴</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="izzat.html">
+      <span class="nav-num">۸</span>
+      <span class="nav-meta">
+        <strong>عزت و وقار</strong>
+        <small>سورۃ النساء ۴:۱۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="jannat.html">
+      <span class="nav-num">۹</span>
+      <span class="nav-meta">
+        <strong>جنت کا ساتھ</strong>
+        <small>سورۃ الزخرف ۴۳:۷۰</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="dua-e-ishq.html">
+      <span class="nav-num">۱۰</span>
+      <span class="nav-meta">
+        <strong>تمہارے نام میری دعا</strong>
+        <small>دعائے محبت</small>
+      </span>
+    </a></div>
+      </div>
+    </div>
+<script>
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const c=document.getElementById('dawn'),ctx=c.getContext('2d');
+  let W=0,H=0,dpr=1;
+  const mobile=window.innerWidth<768;
+  const motes=Array.from({length:mobile?30:60},()=>({
+    x:Math.random(),y:Math.random(),r:Math.random()*2.4+0.8,vy:-(Math.random()*0.00045+0.00015),a:Math.random()*Math.PI*2
+  }));
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+
+  let t=0;
+  function frame(){
+    t+=0.006;
+    ctx.clearRect(0,0,W,H);
+    const sx=W*0.5,sy=H*0.14;
+    for(let i=0;i<7;i++){
+      const ang=(-0.45+i*0.15)+Math.sin(t+i)*0.04;
+      const len=Math.max(W,H)*1.2;
+      ctx.save();ctx.translate(sx,sy);ctx.rotate(ang);
+      const grad=ctx.createLinearGradient(0,0,0,len);
+      grad.addColorStop(0,'rgba(255,226,170,0.11)');
+      grad.addColorStop(0.55,'rgba(255,196,134,0.04)');
+      grad.addColorStop(1,'rgba(255,196,134,0)');
+      ctx.fillStyle=grad;
+      ctx.beginPath();ctx.moveTo(-24,0);ctx.lineTo(24,0);ctx.lineTo(130,len);ctx.lineTo(-130,len);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    for(const m of motes){
+      m.y+=m.vy;m.a+=0.025;
+      if(m.y<-0.03){m.y=1.03;m.x=Math.random();}
+      const op=0.22+0.48*(0.5+0.5*Math.sin(m.a));
+      ctx.fillStyle='rgba(255,236,192,'+op.toFixed(3)+')';
+      ctx.beginPath();ctx.arc(m.x*W,m.y*H,m.r,0,Math.PI*2);ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+    (function(){
+      const ov=document.getElementById('navOverlay'),op=document.getElementById('openNavMenu'),cl=document.getElementById('closeNavMenu');
+      if(!ov||!op||!cl)return;
+      const toggle=(s)=>{ov.classList.toggle('open',s);ov.setAttribute('aria-hidden',String(!s));};
+      op.addEventListener('click',()=>toggle(true));
+      cl.addEventListener('click',()=>toggle(false));
+      ov.addEventListener('click',(e)=>{if(e.target===ov)toggle(false);});
+      document.addEventListener('keydown',(e)=>{if(e.key==='Escape')toggle(false);});
+    })();
+</script>
+</body>
+</html>

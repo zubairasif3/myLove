@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ایک دوسرے کا لباس — سورۃ البقرہ ۲:۱۸۷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#fbf6ef;
+    --champagne:#f1e2d0;
+    --rose:#b5654d;
+    --rose-deep:#7d3b2b;
+    --ink:#361f1a;
+    --muted:#6d5148;
+    --gold:#c99c63;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;background:linear-gradient(180deg, #fdfaf5 0%, #f7ece0 52%, #f1e0ce 100%);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;min-height:100vh;}
+  canvas#silk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:58px 20px 124px;}
+  .editorial-top{text-align:center;border-top:1px solid rgba(181,101,77,0.35);border-bottom:1px solid rgba(181,101,77,0.35);padding:10px 0;margin-bottom:34px;font-size:13px;color:var(--rose-deep);line-height:2;letter-spacing:0.5px;}
+  .hero{text-align:center;margin-bottom:36px;}
+  .hero h1{margin:0 0 12px;font-size:clamp(34px,6.5vw,56px);line-height:2.15;color:var(--rose-deep);font-weight:700;}
+  .hero .sub{font-size:clamp(16px,2.4vw,19.5px);line-height:2.35;color:var(--muted);max-width:660px;margin:0 auto;}
+  .ayah-plaque{background:rgba(255,252,247,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(181,101,77,0.32);border-radius:26px;padding:36px 28px;text-align:center;box-shadow:0 22px 50px rgba(125,59,43,0.1);margin-bottom:38px;position:relative;}
+  .ayah-plaque::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,156,99,0.28);border-radius:18px;pointer-events:none;}
+  .arabic-hero{font-family:'Amiri',serif;font-size:clamp(28px,5.6vw,44px);line-height:2.05;color:var(--rose-deep);margin:0 0 16px;}
+  .urdu-trans{font-size:clamp(16px,2.5vw,20px);line-height:2.35;color:var(--ink);margin:0 0 10px;}
+  .cite{font-size:13px;color:var(--rose);line-height:2;}
+  .weave-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:38px;}
+  .weave-card{background:rgba(255,251,246,0.84);border:1px solid rgba(181,101,77,0.25);border-radius:22px;padding:24px 22px;transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;position:relative;}
+  .weave-card:hover{transform:translateY(-5px);border-color:var(--rose);box-shadow:0 16px 36px rgba(125,59,43,0.12);}
+  .weave-num{display:inline-block;padding:2px 12px;border-radius:999px;background:rgba(181,101,77,0.12);color:var(--rose-deep);font-size:12px;line-height:2;margin-bottom:8px;}
+  .weave-card h3{margin:0 0 8px;font-size:21px;line-height:2.2;color:var(--rose-deep);}
+  .weave-card p{margin:0;font-size:15.5px;line-height:2.35;color:var(--muted);}
+  .note-spread{background:linear-gradient(135deg, rgba(125,59,43,0.94), #4f2219);color:#fdf5ec;border-radius:28px;padding:36px 30px;box-shadow:0 24px 54px rgba(79,34,25,0.24);position:relative;overflow:hidden;}
+  .note-spread h2{margin:0 0 14px;font-size:clamp(22px,4vw,30px);line-height:2.2;color:#f6d5b0;}
+  .note-spread p{margin:0 0 16px;font-size:clamp(15.5px,2.3vw,18px);line-height:2.4;color:#fbf0e5;}
+  .note-spread .closing{margin-top:18px;padding-top:14px;border-top:1px solid rgba(246,213,176,0.28);color:#f6d5b0;font-size:16.5px;line-height:2.2;}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(max-width:680px){
+    .weave-grid{grid-template-columns:1fr;}
+    .ayah-plaque,.note-spread{padding:24px 18px;}
+  }
+  
+    .islamic-nav-pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(251, 245, 237, 0.9);border:1px solid rgba(184, 107, 82, 0.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,0.32);font-family:'Noto Nastaliq Urdu',serif;color:#3a221d;max-width:calc(100vw - 24px);}
+    .islamic-nav-pill a,.islamic-nav-pill button{background:transparent;border:none;color:#3a221d;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;text-decoration:none;font-family:inherit;font-size:13px;line-height:1.9;transition:background .25s,color .25s;white-space:nowrap;}
+    .islamic-nav-pill a:hover,.islamic-nav-pill button:hover{background:rgba(255,255,255,0.1);color:#a5533b;}
+    .islamic-nav-pill .nav-menu-btn{border:1px solid rgba(184, 107, 82, 0.35);padding:3px 13px;color:#a5533b;font-weight:600;}
+    .islamic-nav-overlay{position:fixed;inset:0;z-index:950;background:rgba(42, 24, 19, 0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease;}
+    .islamic-nav-overlay.open{opacity:1;pointer-events:auto;}
+    .islamic-nav-drawer{width:100%;max-width:680px;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg, #fcf8f2, #f3e6d8);border:1px solid rgba(184, 107, 82, 0.35);border-radius:24px;padding:24px 20px;color:#3a221d;box-shadow:0 24px 60px rgba(0,0,0,0.45);}
+    .islamic-nav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(184, 107, 82, 0.35);}
+    .islamic-nav-head h3{margin:0;font-size:19px;line-height:2;color:#a5533b;font-weight:600;}
+    .islamic-nav-close{background:transparent;border:1px solid rgba(184, 107, 82, 0.35);color:#3a221d;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+    .nav-grid-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;text-decoration:none;color:#3a221d;border:1px solid transparent;background:rgba(255,255,255,0.04);transition:transform .2s,border-color .2s,background .2s;}
+    .nav-grid-item:hover,.nav-grid-item.active{border-color:#a5533b;background:rgba(255,255,255,0.09);transform:translateY(-2px);}
+    .nav-num{width:30px;height:30px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(184, 107, 82, 0.35);color:#a5533b;font-size:13px;}
+    .nav-meta{display:flex;flex-direction:column;min-width:0;}
+    .nav-meta strong{font-size:14px;line-height:2.1;font-weight:600;}
+    .nav-meta small{font-size:11px;opacity:.75;line-height:1.7;}
+    @media(max-width:480px){.islamic-nav-pill{padding:6px 9px;gap:4px;}.islamic-nav-pill a,.islamic-nav-pill button{font-size:12px;padding:3px 8px;}.nav-grid{grid-template-columns:1fr;}}
+    
+</style>
+</head>
+<body>
+<canvas id="silk" aria-hidden="true"></canvas>
+<main>
+  <div class="editorial-top">قرآنِ کریم کا حسین ترین استعارہ — قربت، تحفظ اور زینت</div>
+  <header class="hero reveal">
+    <h1>ایک دوسرے کا لباس</h1>
+    <p class="sub">دنیا کے تمام ادب اور شاعری میں میاں بیوی کے رشتے کی اس سے زیادہ نرم، باوقار اور گہری تشبیہ نہیں مل سکتی جو اللہ ربّ العزت نے صرف چند الفاظ میں بیان فرما دی۔</p>
+  </header>
+
+  <section class="ayah-plaque reveal">
+    <p class="arabic-hero">هُنَّ لِبَاسٌۭ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ</p>
+    <p class="urdu-trans">’’وہ تمہارا لباس ہیں اور تم ان کا لباس ہو۔‘‘</p>
+    <div class="cite">سورۃ البقرہ — آیت ۱۸۷</div>
+  </section>
+
+  <section class="weave-grid reveal">
+    <article class="weave-card">
+      <span class="weave-num">پہلا مفہوم</span>
+      <h3>بے مثال قربت</h3>
+      <p>انسان کے سب سے زیادہ قریب اس کا لباس ہوتا ہے؛ اس کے اور جسم کے درمیان کوئی فاصلہ نہیں ہوتا۔ تم میرے دل کے اتنے ہی قریب ہو — میری خاموشیوں کی آشنا، میرے جذبات کی ہمدم۔</p>
+    </article>
+    <article class="weave-card">
+      <span class="weave-num">دوسرا مفہوم</span>
+      <h3>تحفظ اور گرماہٹ</h3>
+      <p>جس طرح لباس انسان کو دھوپ کی تپش اور سردی کی سختی سے بچاتا ہے، اسی طرح میاں بیوی ایک دوسرے کے لیے ڈھال ہوتے ہیں۔ میرا وعدہ ہے کہ میں ہمیشہ تمہارے لیے تحفظ اور اطمینان کا سایہ بنوں گا۔</p>
+    </article>
+    <article class="weave-card">
+      <span class="weave-num">تیسرا مفہوم</span>
+      <h3>عزت اور پردہ داری</h3>
+      <p>لباس انسان کے عیبوں کو ڈھانپتا ہے اور اس کے وقار کو بلند رکھتا ہے۔ تمہارے راز، تمہارے جذبات اور تمہاری عزت میرے پاس سب سے قیمتی امانت ہیں۔</p>
+    </article>
+    <article class="weave-card">
+      <span class="weave-num">چوتھا مفہوم</span>
+      <h3>زندگی کی زینت</h3>
+      <p>لباس انسان کو خوبصورتی اور وقار بخشتا ہے۔ سچ کہوں تو میری زندگی کی اصل خوبصورتی اور میرے گھر کی زینت تمہارے دم سے ہے۔</p>
+    </article>
+  </section>
+
+  <section class="note-spread reveal">
+    <h2>میری شریکِ حیات</h2>
+    <p>قرآن نے دونوں کو ایک دوسرے کا لباس کہہ کر برابری، عزت اور باہمی محبت کا وہ معیار طے کر دیا جس میں کوئی غرور نہیں، صرف اپنائیت اور خیال ہے۔</p>
+    <p>تم میری زندگی کا وہ خوبصورت لباس ہو جسے پہن کر میرا دل خود کو مکمل محسوس کرتا ہے۔ اللہ ہمیں ہمیشہ ایک دوسرے کے لیے زینت، سکون اور ڈھال بنائے رکھے۔</p>
+    <div class="closing">تمہاری عزت اور محبت کا امین ✦</div>
+  </section>
+</main>
+
+    <nav class="islamic-nav-pill" aria-label="صفحات کی رہنمائی">
+      <a href="sakoon.html" title="سکونِ قلب">→ پچھلا</a>
+      <button type="button" class="nav-menu-btn" id="openNavMenu">۱۰ صفحات (۲/۱۰)</button>
+      <a href="khair.html" title="بہترین مرد">اگلا ←</a>
+    </nav>
+    <div class="islamic-nav-overlay" id="navOverlay" aria-hidden="true">
+      <div class="islamic-nav-drawer">
+        <div class="islamic-nav-head">
+          <h3>اسلام میں بیوی کا مقام — ۱۰ صفحات</h3>
+          <button type="button" class="islamic-nav-close" id="closeNavMenu" aria-label="بند کریں">✕</button>
+        </div>
+        <div class="nav-grid">
+    <a class="nav-grid-item" href="sakoon.html">
+      <span class="nav-num">۱</span>
+      <span class="nav-meta">
+        <strong>سکونِ قلب</strong>
+        <small>سورۃ الروم ۳۰:۲۱</small>
+      </span>
+    </a>
+    <a class="nav-grid-item active" href="libas.html">
+      <span class="nav-num">۲</span>
+      <span class="nav-meta">
+        <strong>ایک دوسرے کا لباس</strong>
+        <small>سورۃ البقرہ ۲:۱۸۷</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="khair.html">
+      <span class="nav-num">۳</span>
+      <span class="nav-meta">
+        <strong>بہترین مرد</strong>
+        <small>جامع الترمذی ۳۸۹۵</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qawareer.html">
+      <span class="nav-num">۴</span>
+      <span class="nav-meta">
+        <strong>رفقاً بالقواریر</strong>
+        <small>صحیح البخاری ۶۲۰۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="rahmat.html">
+      <span class="nav-num">۵</span>
+      <span class="nav-meta">
+        <strong>گھر کی رحمت و برکت</strong>
+        <small>صحیح مسلم</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="sunnat-e-mohabbat.html">
+      <span class="nav-num">۶</span>
+      <span class="nav-meta">
+        <strong>سنتِ محبت</strong>
+        <small>اسوۂ حسنہ ﷺ</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="qurratul-ain.html">
+      <span class="nav-num">۷</span>
+      <span class="nav-meta">
+        <strong>قُرّۃُ العین</strong>
+        <small>سورۃ الفرقان ۲۵:۷۴</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="izzat.html">
+      <span class="nav-num">۸</span>
+      <span class="nav-meta">
+        <strong>عزت و وقار</strong>
+        <small>سورۃ النساء ۴:۱۹</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="jannat.html">
+      <span class="nav-num">۹</span>
+      <span class="nav-meta">
+        <strong>جنت کا ساتھ</strong>
+        <small>سورۃ الزخرف ۴۳:۷۰</small>
+      </span>
+    </a>
+    <a class="nav-grid-item" href="dua-e-ishq.html">
+      <span class="nav-num">۱۰</span>
+      <span class="nav-meta">
+        <strong>تمہارے نام میری دعا</strong>
+        <small>دعائے محبت</small>
+      </span>
+    </a></div>
+      </div>
+    </div>
+<script>
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const c=document.getElementById('silk'),ctx=c.getContext('2d');
+  let W=0,H=0,dpr=1,mx=0.5,my=0.5;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+  window.addEventListener('pointermove',e=>{mx=e.clientX/W;my=e.clientY/H;});
+
+  let t=0;
+  function drawRibbon(baseY,amp,freq,phase,color,width){
+    ctx.beginPath();
+    const step=W<768?18:12;
+    for(let x=-20;x<=W+20;x+=step){
+      const nx=x/W;
+      const pull=Math.exp(-Math.pow((nx-mx)*3,2))*(my-0.5)*36;
+      const y=baseY+Math.sin(nx*freq+t+phase)*amp+Math.cos(nx*(freq*0.5)-t*0.7+phase)*(amp*0.45)+pull;
+      if(x===-20)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+  function frame(){
+    t+=0.012;
+    ctx.clearRect(0,0,W,H);
+    const y1=H*0.24,y2=H*0.72;
+    for(let i=0;i<5;i++){
+      drawRibbon(y1+i*10,26+i*4,4.2,i*0.42,'rgba(181,101,77,'+(0.09-i*0.012)+')',2.2-i*0.2);
+      drawRibbon(y1+18+i*10,24+i*3,3.8,i*0.42+1.8,'rgba(201,156,99,'+(0.11-i*0.014)+')',2-i*0.2);
+      drawRibbon(y2+i*10,28+i*3,3.5,i*0.5+0.9,'rgba(181,101,77,'+(0.075-i*0.01)+')',1.8);
+      drawRibbon(y2-14+i*10,22+i*3,4.0,i*0.5+2.6,'rgba(201,156,99,'+(0.09-i*0.012)+')',1.6);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+    (function(){
+      const ov=document.getElementById('navOverlay'),op=document.getElementById('openNavMenu'),cl=document.getElementById('closeNavMenu');
+      if(!ov||!op||!cl)return;
+      const toggle=(s)=>{ov.classList.toggle('open',s);ov.setAttribute('aria-hidden',String(!s));};
+      op.addEventListener('click',()=>toggle(true));
+      cl.addEventListener('click',()=>toggle(false));
+      ov.addEventListener('click',(e)=>{if(e.target===ov)toggle(false);});
+      document.addEventListener('keydown',(e)=>{if(e.key==='Escape')toggle(false);});
+    })();
+</script>
+</body>
+</html>
